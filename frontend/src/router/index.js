@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Signin from '/src/views/Signin.vue'
 import Home from '/src/views/Home.vue'
+import FeedPublic from '/src/components/FeedPublic.vue'
+
 
 const routes = [
   {
@@ -12,10 +14,16 @@ const routes = [
    path:'/home',
    component: Home
   },
+  {
+   path:'/post',
+   component: FeedPublic
+  },
+
+
 ]
 
 const router = createRouter({
-   history: createWebHistory('/'),
+   history: createWebHistory(),
    routes
 })
 
