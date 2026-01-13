@@ -6,7 +6,7 @@ import * as directives from 'vuetify/directives'
 import '@mdi/font/css/materialdesignicons.css'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 
-export const vuetify = createVuetify({
+export default createVuetify({
   components,
   directives,
   icons: {

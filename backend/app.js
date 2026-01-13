@@ -15,11 +15,13 @@ app.post('/api/check_signin', async(req, res) => {
     res.sendStatus(200);
   } else {
     res.sendStatus(403);
+    console.log("user : ", user)
   }
   
   
 
 });
+
 
 const PORT = process.env.PORT || 3004
 app.listen(PORT, () => {

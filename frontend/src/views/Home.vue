@@ -1,9 +1,22 @@
+<!-- frontend/src/components/Menu.vue MENU LATERAL GAUCHE -->
 <script setup>
-  import EventComponent from '/src/components/EventComponent.vue';
+import FeedProfile from '../components/FeedProfile.vue';
+import Menu from '/src/components/Menu.vue';
+
 </script>
 
 <template>
-  Bienvenue sur l'app des vieux !
+  <v-app>
+    <Menu></Menu>
 
-  <EventComponent />
+
+    <FeedProfile></FeedProfile>
+
+  </v-app>
+
+
 </template>
+
+<style scoped>
+
+</style>
