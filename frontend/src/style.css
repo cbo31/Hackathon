@@ -1,11 +1,119 @@
-:root {
+
+
+/* ================== LOGO ================== */
+.logo {
+  width: 70%;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* ================== GLOBAL ================== */
+body {
   background: #F7EFE8;
   color: #45413C;
   font-family: system-ui, sans-serif;
   line-height: 1.6;
+  padding: 30px 15px;
 }
 
-h2 {
-  text-transform: uppercase;
-  font-weight: 300;
+
+
+/* ================== CONTENEUR ================== */
+.box {
+  width: 100%;
+  max-width: 400px;
+  background: #FAF9F7;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ================== INPUTS ================== */
+.champs {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #C45A3B;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 15px;
+  background: white;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.champs:focus {
+  border-color: #D8765B;
+}
+
+
+/* ================== BOUTON ================== */
+.bouton-continue {
+  width: 100%;
+  max-width: 260px;       /* largeur du bouton */
+  padding: 14px 0;        /* espace à l'intérieur du bouton */
+  background-color: #C45A3B;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;    /* arrondi du bouton */
+  cursor: pointer;        /* affiche le curseur main quand on passe la souris */
+  text-align: center;
+  margin-top: 20px;       /* espace au-dessus du bouton */
+}
+
+.bouton-continue:hover {
+  background-color: #D8765B;
+}
+
+/* ===== PAGE FEED ===== */
+.feed {
+  max-width: 720px;
+  margin: 0 auto;
+  margin-top: 16px;
+}
+
+/* ===== BOUTON PUBLIER ===== */
+.v-btn.faux-input {
+  border-color: #C45A3B !important;
+  color: #C45A3B !important;
+  border-radius: 14px;
+
+}
+
+/* ===== CARDS DES POSTS ===== */
+.v-card.card {
+  border: 1px solid #C45A3B !important;
+  border-radius: 14px;
+  margin-top: 16px;
+
+}
+
+
+/* ===== HEADER POST : nom à gauche, date à droite ===== */
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.post-username {
+  font-weight: 600;
+}
+
+.post-date {
+  font-size: 0.85rem;
+  opacity: 0.6;
 }

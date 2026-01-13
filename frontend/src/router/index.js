@@ -13,14 +13,13 @@ const routes = [
    path:'/home',
    component: Home
   },
-  {
-    path:'/event_temp',
-    component: EventComponent,
-  }
+  
+
+
 ]
 
 const router = createRouter({
-   history: createWebHistory('/'),
+   history: createWebHistory(),
    routes
 })
 
