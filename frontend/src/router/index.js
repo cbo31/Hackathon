@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Signin from '/src/views/Signin.vue'
 import Home from '/src/views/Home.vue'
+import EventComponent from '/src/components/EventComponent.vue'
 
 
 const routes = [
@@ -13,11 +14,10 @@ const routes = [
    path:'/home',
    component: Home
   },
-
 ]
 
 const router = createRouter({
-   history: createWebHistory('/'),
+   history: createWebHistory(),
    routes
 })
 
