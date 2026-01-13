@@ -1,79 +1,156 @@
+/* ================== GLOBAL ================== */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #F7EFE8;                  
+  color: #45413C;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+/* ================== BODY ================== */
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
   min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F7EFE8;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* ================== LOGO ================== */
+.logo {
+  width: 70%;
+  display: block;
+  margin: 0 auto;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+
+/* ================== TITRES ================== */
+h3 {
+  font-weight: 600;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #45413C;
 }
-button:hover {
-  border-color: #646cff;
+
+
+/* ================== CONTENEUR ================== */
+.box {
+  width: 100%;
+  max-width: 400px;
+  background: #FAF9F7;
+  padding: 30px 25px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(196, 90, 59, 0.6);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  margin: 20px auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
+
+/* ================== FEED (PUBLICATIONS ACCUEIL)  ================== */
+
 
 .card {
-  padding: 2em;
+  background: #FAF9F7;
+  border: 1.5px solid rgba(196, 90, 59, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+  margin-bottom: 24px;
+  overflow: hidden;
 }
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+.v-card.card {
+  background: #FAF9F7 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05) !important;
+  border: 1.5px solid rgba(196, 90, 59, 0.6) !important;
+  margin-bottom: 24px;
+}
+
+/* alignement entre nom user et date publication */
+.card-header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #45413C;
+  margin: 0;
+  padding: 0;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: rgba(69, 65, 60, 0.6);
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+/* ================== FAUX CHAMPS PUBLIER ================== */
+
+.faux-input{
+  width: 100%;
+  max-width: 400px;      
+  padding: 12px 14px;
+  background: #fff;
+  font-size: 15px;
+  border: 2px solid #C45A3B;    
+  border-radius: 12px;
+  text-align: left;     
+  cursor: pointer;
+}
+.faux-input:hover{
+  background: #FAF1EC;
+}
+
+
+/* ================== INPUTS ================== */
+.champs {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #C45A3B;       
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 15px;
+  background: white;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.champs:focus {
+  border-color: #D8765B;                
+}
+
+
+/* ================== BOUTON ================== */
+.bouton-continue {
+  width: 100%;
+  max-width: 260px;       /* largeur du bouton */
+  padding: 14px 0;        /* espace à l'intérieur du bouton */
+  background-color: #C45A3B;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;    /* arrondi du bouton */
+  cursor: pointer;        /* affiche le curseur main quand on passe la souris */
   text-align: center;
+  margin-top: 20px;       /* espace au-dessus du bouton */
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+
+.bouton-continue:hover {
+  background-color: #D8765B;
 }
+
+
