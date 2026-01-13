@@ -4,7 +4,6 @@ import Signin from '/src/views/Signin.vue'
 import Home from '/src/views/Home.vue'
 import FeedPublic from '/src/components/FeedPublic.vue'
 
-
 const routes = [
   {
     path:'/',
@@ -14,10 +13,7 @@ const routes = [
    path:'/home',
    component: Home
   },
-  {
-   path:'/post',
-   component: FeedPublic
-  },
+  
 
 
 ]
