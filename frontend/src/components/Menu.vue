@@ -6,6 +6,7 @@ const user = {
     name: 'Monique Ranou',
     email: 'Monique.ranou@yopmail.fr',
 }
+
 </script>
 
 <template>

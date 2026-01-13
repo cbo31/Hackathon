@@ -23,7 +23,7 @@ model user {
   events    event[]
 }
 
-model post { 
+model post { 
   id       Int        @default(autoincrement()) @id
   text     String
   user_id  Int 

@@ -1,12 +1,7 @@
-<script setup>
-import Menu from './components/Menu.vue';
-</script>
+
 
 <template>
-<v-app>
-    <Menu />
-</v-app>
+
+  <router-view></router-view>
 </template>
 
-<style scoped>
-</style>
