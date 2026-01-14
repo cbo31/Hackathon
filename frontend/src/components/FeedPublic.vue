@@ -2,9 +2,6 @@
 
 import { ref } from 'vue'
 
-
-  
-
 const dialog = ref(false)
 
 // ici modifier la fonction pour afficher les données dans le feed
