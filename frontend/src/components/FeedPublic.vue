@@ -23,6 +23,8 @@ const imageUrl = ref('')
 
 
 const dialog = ref(false)
+const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
+
 
 // ici modifier la fonction pour afficher les données dans le feed
 const openDialog = () => {
