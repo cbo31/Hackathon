@@ -1,6 +1,7 @@
 <script setup>
 
 import { ref } from 'vue'
+import { userId } from "../state.mjs"
 
 const posts = ref([
   {

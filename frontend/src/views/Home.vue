@@ -1,5 +1,6 @@
 <!-- frontend/src/components/Menu.vue MENU LATERAL GAUCHE -->
 <script setup>
+  import { userId } from "../state.mjs"
 import FeedPublic from '/src/components/FeedPublic.vue';
 import Menu from '/src/components/Menu.vue';
 import { useRoute } from 'vue-router'
@@ -44,6 +45,7 @@ import FeedProfile from '../components/FeedProfile.vue';
         <v-list-item 
           prepend-icon="mdi-account"
           link title="Mon profil"
+          :to="`/home/1/profile`"
         />
             
         <v-list-item
@@ -61,6 +63,7 @@ import FeedProfile from '../components/FeedProfile.vue';
         <v-list-item
           prepend-icon="mdi-calendar-plus"
           title="Créer un événement"
+          disabled
         />
 
         <v-list-item

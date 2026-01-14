@@ -14,7 +14,10 @@ const routes = [
   },
   {
    path:'/home/:userId',
-   component: Home
+   component: Home, 
+   children: [
+    {path:'/profile', component: FeedProfile},
+   ]
   },
   {
     path:'/feed_public',

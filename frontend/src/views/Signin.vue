@@ -1,22 +1,23 @@
 <script setup>
   import { ref } from "vue"
   import router from '/src/router' 
+  import { userId } from "../state.mjs"
 
   const email = ref()
   const pwd = ref()
   const isError = ref(false)
 
   async function handleSignin() {
-    // const res = await fetch("/api/check_signin", {
-    //   method: "POST",
-    //   headers: {
-    //     'Content-Type' : "application/json",
-    //   },
-    //   body: JSON.stringify({
-    //     email: email.value,
-    //     pwd: pwd.value,
-    //   }),
-    // });
+     const res = await fetch("/api/check_signin", {
+       method: "POST",
+       headers: {
+         'Content-Type' : "application/json",
+       },
+       body: JSON.stringify({
+         email: email.value,
+         pwd: pwd.value,
+       }),
+     });
 
     if (!res.ok) {
       isError.value = true

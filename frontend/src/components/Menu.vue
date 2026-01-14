@@ -22,13 +22,13 @@ const user = {
             <v-list-item 
                 prepend-icon="mdi-home"
                 link title="Accueil"
-                to="/home/userID"
+                to="/home/:userId"
             />
 
             <v-list-item 
                 prepend-icon="mdi-account"
                 link title="Mon profil"
-                to="/home/usedID/profile"
+                to="/home/:usedId/profile"
             />
             
             <v-list-item
@@ -46,7 +46,7 @@ const user = {
             <v-list-item
                 prepend-icon="mdi-calendar-plus"
                 title="Créer un événement"
-                to="/home/userID/event/create_event"
+                disabled
             />
 
             <v-list-item
