@@ -49,7 +49,7 @@ function publish() {
 
 <div class="feed">
 
-<v-container class="py-6">
+<!--<v-container class="py-6">-->
   <v-sheet class="mx-auto pa-4" max-width="720" rounded="xl">
 
 
@@ -182,7 +182,7 @@ function publish() {
 
 
     </v-sheet>
-  </v-container>
+  <!--</v-container>-->
 
 </div>
 </template>

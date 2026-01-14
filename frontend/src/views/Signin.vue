@@ -7,16 +7,16 @@
   const isError = ref(false)
 
   async function handleSignin() {
-    const res = await fetch("/api/check_signin", {
-      method: "POST",
-      headers: {
-        'Content-Type' : "application/json",
-      },
-      body: JSON.stringify({
-        email: email.value,
-        pwd: pwd.value,
-      }),
-    });
+    // const res = await fetch("/api/check_signin", {
+    //   method: "POST",
+    //   headers: {
+    //     'Content-Type' : "application/json",
+    //   },
+    //   body: JSON.stringify({
+    //     email: email.value,
+    //     pwd: pwd.value,
+    //   }),
+    // });
 
     if (!res.ok) {
       isError.value = true
@@ -31,7 +31,10 @@
 
 
 <template>
-  <v-container class="d-flex align-center justify-center" style="min-height:100vh;">
+  <v-container class="d-flex align-center justify-center flex-column">
+
+    <h1 class="mb-16" style="text-transform: uppercase;">the old one</h1>
+
     <v-sheet 
       width="325"
       height="315"
@@ -41,30 +44,34 @@
       <h2 class="text-center mt-4 mb-4">Sign In</h2>
     
       <div class="d-flex flex-column align-center">
-        <v-text-field
-          v-model="email"
-          label="EMAIL"
-          variant="outlined"
-          width="225"
-          density="compact"
-          class="mb-3"
-        ></v-text-field>
-        <v-text-field
-          v-model="pwd"
-          label="PASSWORD"
-          variant="outlined"
-          width="225"
-          density="compact"
-          class="mb-6"
-        ></v-text-field>
+        <v-form @submit.prevent="handleSignin">
+          <v-text-field
+            v-model="email"
+            label="EMAIL"
+            variant="outlined"
+            width="225"
+            density="compact"
+            class="mb-3"
+          ></v-text-field>
+          <v-text-field
+            v-model="pwd"
+            label="PASSWORD"
+            variant="outlined"
+            width="225"
+            density="compact"
+            class="mb-6"
+          ></v-text-field>
 
-        <v-btn
-        color="#C45A3B"
-        width="100"
-        @click="handleSignin"
-        >
-        sign in
-        </v-btn>
+          <div class="d-flex justify-center">
+            <v-btn
+            color="#C45A3B"
+            width="100"
+            type="submit"
+            >
+            sign in
+            </v-btn>
+          </div>
+        </v-form>
       </div>
     </v-sheet>
   </v-container>

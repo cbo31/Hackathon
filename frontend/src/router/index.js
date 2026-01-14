@@ -16,10 +16,9 @@ const routes = [
    component: Home
   },
   {
-   path:'/post',
-   component: FeedPublic
+    path:'/feed_public',
+    component: FeedPublic,
   },
-
 
 ]
 
