@@ -18,25 +18,13 @@
     //   }),
     // });
 
-    // if (res.status === 200) {
-    //   router.push('/home');
-    // } else {
-    //   console.log('Ca fonctionne pas');
-    // }
-
-
-
-
-
-
-
-
-
-
-
-    if ( email.value === 'monique' ) {
-      router.push('/home');
+    if (!res.ok) {
+      isError.value = true
+      return
     }
+
+    const data = await res.json()
+    router.push(`/home/${data.userId}`)
   }
 
 </script>
