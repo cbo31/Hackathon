@@ -1,5 +1,5 @@
 <script setup>
-
+// Clémeeeeeent
 import { ref } from 'vue'
 import { userId } from "../state.mjs"
 
@@ -7,23 +7,27 @@ const posts = ref([
   {
   id:1, 
   text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
-  user_id:"Monique Ranou",
+  user_id:1,
+  user_name:"Monique Ranou",
+  user_icon:"https://media.ouest-france.fr/v1/pictures/MjAyNTA4MTA2NTlhZGVkNDJmNWJjN2ZkNmEzMzlmYzg0YmRlOTQ?width=1260&height=708&focuspoint=50%2C53&cropresize=1&client_id=bpeditorial&sign=42c623b4d3eaa5126cf55b288d6575eb299b4fd62a3a7df2c96294f033850b57",
   date:"20/03/2025",
   srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
   },
   {
   id:2, 
   text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
-  user_id:"Jean MichMich",
+  user_id:2,
+  user_name:"Jean MichMich",
+  user_icon:"https://deguizeo.com/22094-large_default/perruque-et-moustache-beauf-blonds-raides.jpg",
   date:"21/03/2025",
   srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
   }
 ])
 
 const imageUrl = ref('')
-
-
 const dialog = ref(false)
+const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
+
 
 // ici modifier la fonction pour afficher les données dans le feed
 const openDialog = () => {
@@ -48,15 +52,36 @@ function onPhotosChange(files) {
 function resetForm() {
   message.value = ''
   photos.value = []
+  imageUrl.value = '' 
   previews.value.forEach((u) => URL.revokeObjectURL(u))
   previews.value = []
 }
 
-function publish() {
-  // Pour l’instant : on simule
-  console.log('MESSAGE:', message.value)
-  console.log('PHOTOS:', photos.value)
 
+function publish() {
+  // récupérer le texte tapé par le user et l'url de l'image :
+  const texte = message.value.trim()
+  const url = imageUrl.value.trim()
+
+  // si le user ne fait rien : on ne fait rien
+  if (texte === '' && url === '' && previews.value.length === 0) {
+    return
+  }
+  // créer une publication
+  const newPost = {
+    id: Date.now(),
+    text: texte,
+    user_id: '666', // récupérer par la suite le vrai user dans la bd
+    user_name: "Laure is the best", // récupérer par la suite le vrai user dans la bd
+    user_icon: defaultUserIcon, // icon par défaut en attendant photo de profil dans la bd
+    date: new Date().toLocaleDateString('fr-FR'),
+    srcImg: url || previews.value[0] || null // 1ère photo si elle existe
+  }
+
+  // afficher la publication au début de la liste
+  posts.value.unshift(newPost)
+
+  // fermer et vider le popup
   dialog.value = false
   resetForm()
 }
@@ -70,8 +95,8 @@ function publish() {
 
 <div class="feed">
 
-<!--<v-container class="py-6">-->
-  <v-sheet class="mx-auto pa-4" max-width="720" rounded="xl">
+<v-container style="padding: 0px;">
+  <v-sheet class="pa-4" max-width="720" rounded="xl">
 
 
 <!-- bouton qui ouvre le pop up -->
@@ -94,8 +119,15 @@ function publish() {
           rows="3"
           variant="outlined"
         />
-
-        <!-- ajout photos -->
+        <!-- Url image -->
+        <v-text-field
+          v-model="imageUrl"
+          class="mt-4"
+          label="URL d’image (optionnel)"
+          placeholder="https://..."
+          variant="outlined"
+        />
+        <!-- upload photos -->
         <v-file-input
           class="mt-4"
           label="Ajouter des photos"
@@ -127,7 +159,7 @@ function publish() {
         <v-btn
           color="primary"
           variant="tonal"
-          :disabled="!message.trim() && photos.length === 0"
+          :disabled="message.trim() === '' && imageUrl.trim() === '' && previews.length === 0"
           @click="publish"
         >
           Publier
@@ -136,74 +168,41 @@ function publish() {
     </v-card>
   </v-dialog>
 
-<!-- faux post 1 -->
-    <v-card class="card">
 
-      <v-card-item>
-        <div class="post-header">
+<!-- post public -->
+    <div v-for="post in posts" :key="post.id">
+      <!-- <div v-if="id_user === userId"> -->
+        <v-card class="card">
+          <v-card-item>
+            <div class="post-header">
 
-          <div class="post-user">
-            <v-icon icon="mdi-account" />
-            <span class="post-username">Monique Ranou</span>
-          </div>
+              <div class="post-user">
+                <!-- <v-icon icon="mdi-account" / -->
+                <v-avatar class="post-usericon" :image="post.user_icon"></v-avatar>
+                <!-- <v-avatar image="https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg"></v-avatar> -->
+                <span class="post-username">{{ post.user_name}}</span>
+              </div>
 
-          <span class="post-date">Date</span>
-
-        </div>
-      </v-card-item>
-
-        <v-card-text>
-            <div style="display:flex; gap:12px;">
-                <div style="flex:1; height:220px; overflow:hidden; border-radius:16px;">
-                <img
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
-                    style="object-fit:cover; display:block;"/>
-                </div>
+              <span class="post-date">{{ post.date }}</span>
             </div>
-            <br/> <br/>
-            Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉 
-        </v-card-text>
-    </v-card>
+          </v-card-item>
 
-<!-- faux post 2 -->
-    <v-card class="card">
-        
-      <v-card-item>
-        <div class="post-header">
-
-          <div class="post-user">
-            <v-icon icon="mdi-account" />
-            <span class="post-username">Jean MichMich</span>
-          </div>
-
-          <span class="post-date">Date</span>
-
-        </div>
-      </v-card-item>
-
-       <v-card-text>
-            <div style="display:flex; gap:12px;">
-                <div style="flex:1; height:220px; overflow:hidden; border-radius:16px;">
-                <img
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUC8eat6SO_lSLY-5qiFtlvPlHinXdJTRrDA&s"
-                    style="width:100%; height:100%; object-fit:cover; display:block;"
-                />
-                </div>
-
-                <div style="flex:1; height:220px; overflow:hidden; border-radius:16px;">
-                <img
-                    src="https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
-                    style="width:100%; height:100%; object-fit:cover; display:block;"
-                />
-                </div>
-            </div> <br/>
-             Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?
-        </v-card-text>
-    </v-card>
-
-
-    </v-sheet>
-  <!--</v-container>-->
+          <v-card-text>
+              <div style="display:flex; gap:12px;">
+                  <div style="flex:1; height:220px; overflow:hidden; border-radius:16px;">
+                  <img
+                      v-if="post.srcImg"
+                      :src="post.srcImg"
+                      style="object-fit:cover; display:block;"/>
+                  </div>
+              </div>
+              <br/> <br/>
+              {{ post.text }} 
+          </v-card-text>
+        </v-card>
+      </div>
+  </v-sheet>
+</v-container>
 
 </div>
 </template>
