@@ -7,16 +7,16 @@
   const isError = ref(false)
 
   async function handleSignin() {
-    // const res = await fetch("/api/check_signin", {
-    //   method: "POST",
-    //   headers: {
-    //     'Content-Type' : "application/json",
-    //   },
-    //   body: JSON.stringify({
-    //     email: email.value,
-    //     pwd: pwd.value,
-    //   }),
-    // });
+    const res = await fetch("/api/check_signin", {
+      method: "POST",
+      headers: {
+        'Content-Type' : "application/json",
+      },
+      body: JSON.stringify({
+        email: email.value,
+        pwd: pwd.value,
+      }),
+    });
 
     if (!res.ok) {
       isError.value = true

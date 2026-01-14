@@ -3,6 +3,7 @@
 import FeedPublic from '/src/components/FeedPublic.vue';
 import Menu from '/src/components/Menu.vue';
 import { useRoute } from 'vue-router'
+import EventComponent from '/src/components/EventComponent.vue'
 
 const route = useRoute()
 console.log(route.params.userId)
