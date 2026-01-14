@@ -14,6 +14,12 @@ const routes = [
    path:'/home',
    component: Home
   },
+  {
+   path:'/post',
+   component: FeedPublic
+  },
+
+
 ]
 
 const router = createRouter({
