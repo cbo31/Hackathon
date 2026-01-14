@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Signin from '/src/views/Signin.vue'
 import Home from '/src/views/Home.vue'
 import EventComponent from '/src/components/EventComponent.vue'
+import FeedPublic from '/src/components/FeedPublic.vue'
 
 
 const routes = [
@@ -11,7 +12,7 @@ const routes = [
     component: Signin,
   },
   {
-   path:'/home',
+   path:'/home/:userId',
    component: Home
   },
   {

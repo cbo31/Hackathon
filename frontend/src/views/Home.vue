@@ -2,17 +2,15 @@
 <script setup>
 import FeedProfile from '../components/FeedProfile.vue';
 import Menu from '/src/components/Menu.vue';
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+console.log(route.params.userId)
 
 </script>
 
 <template>
-  <v-app>
-    <Menu></Menu>
 
-
-    <FeedProfile></FeedProfile>
-
-  </v-app>
 
 
 </template>

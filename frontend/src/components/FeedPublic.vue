@@ -40,7 +40,6 @@ function publish() {
   resetForm()
 }
 
-
 </script>
 
 
