@@ -2,14 +2,12 @@
 <script setup>
 import FeedPublic from '/src/components/FeedPublic.vue';
 import Menu from '/src/components/Menu.vue';
-<<<<<<< HEAD
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
 console.log(route.params.userId)
-=======
 import EventComponent from '/src/components/EventComponent.vue';
->>>>>>> origin/main
+import FeedProfile from '../components/FeedProfile.vue';
 
 </script>
 
@@ -32,11 +30,8 @@ import EventComponent from '/src/components/EventComponent.vue';
 
 
 <template>
-<<<<<<< HEAD
-=======
   <v-layout class="rounded rounded-md border d-flex flex-wrap">
     <v-app-bar title="The Old One" style="text-transform: uppercase;"></v-app-bar>
->>>>>>> origin/main
 
     <div class="d-flex flex-wrap">
     <v-navigation-drawer>
@@ -46,8 +41,6 @@ import EventComponent from '/src/components/EventComponent.vue';
           link title="Accueil"
         />
 
-<<<<<<< HEAD
-=======
         <v-list-item 
           prepend-icon="mdi-account"
           link title="Mon profil"
@@ -69,7 +62,6 @@ import EventComponent from '/src/components/EventComponent.vue';
           prepend-icon="mdi-calendar-plus"
           title="Créer un événement"
         />
->>>>>>> origin/main
 
         <v-list-item
           prepend-icon="mdi-cog"
@@ -82,7 +74,8 @@ import EventComponent from '/src/components/EventComponent.vue';
 
     <v-main>
       <v-container class="d-flex justify-space-between">
-        <FeedPublic />
+        <!-- FeedPublic /-->
+        <FeedProfile/>
         <EventComponent/>
       </v-container>
     </v-main>

@@ -2,6 +2,26 @@
 
 import { ref } from 'vue'
 
+const posts = ref([
+  {
+  id:1, 
+  text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
+  user_id:"Monique Ranou",
+  date:"20/03/2025",
+  srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
+  },
+  {
+  id:2, 
+  text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
+  user_id:"Jean MichMich",
+  date:"21/03/2025",
+  srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
+  }
+])
+
+const imageUrl = ref('')
+
+
 const dialog = ref(false)
 
 // ici modifier la fonction pour afficher les données dans le feed
