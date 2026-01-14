@@ -1,7 +1,7 @@
 <template>
-  <v-container class="d-flex align-center justify-end">
+  <!--<v-container class="py-6 d-flex align-center">-->
     
-    <v-sheet height="800" width="270" elevation="2" rounded="lg" color="#FAF9F7">
+    <v-sheet class="mx-auto" rounded="xl" height="793" width="270" elevation="2" color="#FAF9F7">
       <div class="d-flex flex-wrap justify-center ga-4">
         <div 
           style="font-size: 20px;"
@@ -41,6 +41,7 @@
         <v-card
           width="220"
           class=""
+          elevation="3"
         >
           <v-card-item>
             <v-card-title style="text-transform: uppercase; font-size: 16px">
@@ -69,5 +70,5 @@
         
     </v-sheet>
     
-  </v-container>
+  <!--</v-container>-->
 </template>

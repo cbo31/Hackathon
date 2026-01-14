@@ -9,15 +9,18 @@ app.use(express.json());
 // Check if user is in db
 app.post('/api/check_signin', async(req, res) => {
   const { email } = req.body;
-  const user = await prisma.user.findUnique( { where: { email } });
-
+  const user = await prisma.user.findUnique( 
+    { where: { email },
+      select: {id: true },
+    });
+  
   if ( user ) {
-    res.sendStatus(200);
+    //res.sendStatus(200);
+    res.json({userId: user.id})
   } else {
     res.sendStatus(403);
     console.log("user : ", user)
   }
-  
   
 
 });

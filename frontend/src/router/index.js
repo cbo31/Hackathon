@@ -12,14 +12,17 @@ const routes = [
     component: Signin,
   },
   {
-   path:'/home',
+   path:'/home/:userId',
    component: Home
   },
   {
-   path:'/post',
-   component: FeedPublic
+    path:'/feed_public',
+    component: FeedPublic,
   },
-
+  {
+    path:'/feed_profile',
+    component: FeedProfile,
+  },
 
 ]
 
