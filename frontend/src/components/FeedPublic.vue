@@ -1,27 +1,29 @@
 <script setup>
-
+// Clémeeeeeent
 import { ref } from 'vue'
 
 const posts = ref([
   {
   id:1, 
   text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
-  user_id:"Monique Ranou",
+  user_id:1,
+  user_name:"Monique Ranou",
+  user_icon:"https://media.ouest-france.fr/v1/pictures/MjAyNTA4MTA2NTlhZGVkNDJmNWJjN2ZkNmEzMzlmYzg0YmRlOTQ?width=1260&height=708&focuspoint=50%2C53&cropresize=1&client_id=bpeditorial&sign=42c623b4d3eaa5126cf55b288d6575eb299b4fd62a3a7df2c96294f033850b57",
   date:"20/03/2025",
   srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
   },
   {
   id:2, 
   text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
-  user_id:"Jean MichMich",
+  user_id:2,
+  user_name:"Jean MichMich",
+  user_icon:"https://deguizeo.com/22094-large_default/perruque-et-moustache-beauf-blonds-raides.jpg",
   date:"21/03/2025",
   srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
   }
 ])
 
 const imageUrl = ref('')
-
-
 const dialog = ref(false)
 const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
 
@@ -68,7 +70,9 @@ function publish() {
   const newPost = {
     id: Date.now(),
     text: texte,
-    user_id: "Laure is the best", // récupérer par la suite le vrai user dans la bd
+    user_id: '666', // récupérer par la suite le vrai user dans la bd
+    user_name: "Laure is the best", // récupérer par la suite le vrai user dans la bd
+    user_icon: defaultUserIcon, // icon par défaut en attendant photo de profil dans la bd
     date: new Date().toLocaleDateString('fr-FR'),
     srcImg: url || previews.value[0] || null // 1ère photo si elle existe
   }
@@ -164,8 +168,7 @@ function publish() {
   </v-dialog>
 
 
-<!-- faux post -->
-
+<!-- post public -->
     <div v-for="post in posts" :key="post.id">
       <!-- <div v-if="id_user === userId"> -->
         <v-card class="card">
@@ -173,8 +176,10 @@ function publish() {
             <div class="post-header">
 
               <div class="post-user">
-                <v-icon icon="mdi-account" />
-                <span class="post-username">{{ post.user_id}}</span>
+                <!-- <v-icon icon="mdi-account" / -->
+                <v-avatar class="post-usericon" :image="post.user_icon"></v-avatar>
+                <!-- <v-avatar image="https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg"></v-avatar> -->
+                <span class="post-username">{{ post.user_name}}</span>
               </div>
 
               <span class="post-date">{{ post.date }}</span>
