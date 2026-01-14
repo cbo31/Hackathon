@@ -4,7 +4,7 @@ import Signin from '/src/views/Signin.vue'
 import Home from '/src/views/Home.vue'
 import EventComponent from '/src/components/EventComponent.vue'
 import FeedPublic from '/src/components/FeedPublic.vue'
-import FeedProfile from '/src/components/FeedProfile.vue'
+
 
 const routes = [
   {
