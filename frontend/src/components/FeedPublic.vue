@@ -88,7 +88,7 @@ function publish() {
 
 <div class="feed">
 
-<!--<v-container class="py-6">-->
+<v-container class="py-6">
   <v-sheet class="mx-auto pa-4" max-width="720" rounded="xl">
 
 
@@ -163,6 +163,7 @@ function publish() {
 
 
 <!-- faux post -->
+
     <div v-for="post in posts" :key="post.id">
       <!-- <div v-if="id_user === userId"> -->
         <v-card class="card">
