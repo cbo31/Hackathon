@@ -6,15 +6,14 @@ import EventComponent from '/src/components/EventComponent.vue'
 import FeedPublic from '/src/components/FeedPublic.vue'
 
 
-
 const routes = [
   {
     path:'/',
     component: Signin,
   },
   {
-   path:'/home',
-   component: Home,
+   path:'/home/:userId',
+   component: Home
   },
   {
     path:'/feed_public',
