@@ -94,8 +94,8 @@ function publish() {
 
 <div class="feed">
 
-<v-container class="py-6">
-  <v-sheet class="mx-auto pa-4" max-width="720" rounded="xl">
+<v-container style="padding: 0px;">
+  <v-sheet class="pa-4" max-width="720" rounded="xl">
 
 
 <!-- bouton qui ouvre le pop up -->
