@@ -73,7 +73,8 @@ console.log(route.params.userId)
 
     <v-main>
       <v-container class="d-flex justify-space-between">
-        <FeedPublic />
+        <!-- FeedPublic /-->
+        <FeedProfile/>
         <EventComponent/>
       </v-container>
     </v-main>
