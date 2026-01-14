@@ -2,22 +2,26 @@
 
 import { ref } from 'vue'
 
-const posts = [
+const posts = ref([
   {
-  id:1, 
+  post_id:1, 
   text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
-  user_id:"Monique Ranou",
+  user_id:1,
+  user_name:"Monique Ranou",
   date:"20/03/2025",
   srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
   },
   {
-  id:2, 
+  post_id:2, 
   text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
-  user_id:"Monique Ranou",
+  user_id:2,
+  user_name:"Jean MichMich",
   date:"21/03/2025",
   srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
   }
-]
+])
+
+const imageUrl = ref('')
 
 const dialog = ref(false)
 
@@ -44,15 +48,33 @@ function onPhotosChange(files) {
 function resetForm() {
   message.value = ''
   photos.value = []
+  imageUrl.value = ''
   previews.value.forEach((u) => URL.revokeObjectURL(u))
   previews.value = []
 }
 
 function publish() {
-  // Pour l’instant : on simule
-  console.log('MESSAGE:', message.value)
-  console.log('PHOTOS:', photos.value)
+  // récupérer le texte tapé par le user et l'url de l'image :
+  const texte = message.value.trim()
+  const url = imageUrl.value.trim()
 
+  // si le user ne fait rien : on ne fait rien
+  if (texte === '' && url === '' && previews.value.length === 0) {
+    return
+  }
+  // créer une publication
+  const newPost = {
+    id: Date.now(),
+    text: texte,
+    user_id: "Laure is the best", // récupérer par la suite le vrai user dans la bd
+    date: new Date().toLocaleDateString('fr-FR'),
+    srcImg: url || previews.value[0] || null // 1ère photo si elle existe
+  }
+
+  // afficher la publication au début de la liste
+  posts.value.unshift(newPost)
+
+  // fermer et vider le popup
   dialog.value = false
   resetForm()
 }
@@ -92,6 +114,15 @@ function publish() {
           variant="outlined"
         />
 
+        <!-- Url image -->
+        <v-text-field
+          v-model="imageUrl"
+          class="mt-4"
+          label="URL d’image (optionnel)"
+          placeholder="https://..."
+          variant="outlined"
+        />
+
         <!-- ajout photos -->
         <v-file-input
           class="mt-4"
@@ -124,25 +155,24 @@ function publish() {
         <v-btn
           color="primary"
           variant="tonal"
-          :disabled="!message.trim() && photos.length === 0"
+          :disabled="message.trim() === '' && imageUrl.trim() === '' && previews.length === 0"          
           @click="publish"
-        >
-          Publier
+        >Publier
         </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 
-<!-- faux post 1 -->
+<!-- AFFICHAGE DES POSTS -->
     <div v-for="post in posts" :key="post.id">
-      <div v-if="id_user === userId">
+      <div v-if="post.user_id === parseInt($route.params.userId)">
         <v-card class="card">
           <v-card-item>
             <div class="post-header">
 
               <div class="post-user">
                 <v-icon icon="mdi-account" />
-                <span class="post-username">{{ post.user_id}}</span>
+                <span class="post-username">{{ post.user_name}}</span>
               </div>
 
               <span class="post-date">{{ post.date }}</span>
