@@ -28,7 +28,7 @@ const user = {
             <v-list-item 
                 prepend-icon="mdi-account"
                 link title="Mon profil"
-                to="/home/:usedId/profile"
+                to="/home/:userId/profile"
             />
             
             <v-list-item

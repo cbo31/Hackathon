@@ -15,14 +15,14 @@ const posts = ref([])
 async function getPosts() {
   const userId = route.params.userId  
 
-  console.log('userId récupéré:', userId)  // 👈 Ajoute ça
-  console.log('Type de userId:', typeof userId)  // 👈 Et ça
+  console.log('userId récupéré:', userId)
+  console.log('Type de userId:', typeof userId) 
   
   try {
     const response = await fetch(`http://localhost:8081/api/posts/${userId}`)
     const data = await response.json()
 
-    console.log('Données reçues du backend:', data)  // 👈 Et ça aussi
+    console.log('Données reçues du backend:', data)
 
 
     posts.value = data  // Remplit posts avec les données du backend
