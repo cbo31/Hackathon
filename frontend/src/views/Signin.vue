@@ -1,6 +1,7 @@
 <script setup>
   import { ref } from "vue"
   import router from '/src/router' 
+  import { userId } from "../state.mjs"
 
   const email = ref()
   const pwd = ref()
