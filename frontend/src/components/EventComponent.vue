@@ -1,3 +1,29 @@
+<script setup>
+  import { userEvents } from '/lib/state.mjs';
+
+  // const events = [
+  //   {"id": 1,
+  //     "title": "Birthday",
+  //     "date": "2026-01-23",
+  //     "adress": "",
+  //     "text": "Clement's birthday",
+  //     "user_id": 1,
+  //   },
+  //   {"id": 2,
+  //     "title": "Cake Party",
+  //     "date": "2026-02-04",
+  //     "adress": "330 st row street",
+  //     "text": "",
+  //     "user_id": 1,
+  //   },
+  // ]
+
+  const events = userEvents;
+  console.log("event a display :", events);
+
+
+</script>
+
 <template>
   <!--<v-container class="py-6 d-flex align-center">-->
     
@@ -7,8 +33,10 @@
           style="font-size: 20px;"
           class="mt-4"
         >EVENTS</div>
+
         <v-divider size="small"></v-divider>
-        <v-card
+
+        <v-card v-for="event in events" :key="event.id"
           width="220"
           class=""
           elevation="3"
@@ -19,7 +47,7 @@
                 icon="mdi-account-circle"
                 start
               ></v-icon>
-              <span> birthday</span>
+              <span>{{ event.title }}</span>
             </v-card-title>
 
             <v-divider class="mt-1 mb-1"></v-divider>
@@ -27,41 +55,12 @@
             <div>
                 <div>
                   <v-icon icon="mdi-calendar" start size="small"></v-icon>
-                  <span style="font-size: 14px;">23/01/1996</span>
+                  <span style="font-size: 14px;">{{ event.date }}</span>
                 </div>
 
                 <div style="text-transform: uppercase; font-size: 12px;">
-                  clement's birthday
-                </div>
-              </div>
-          </v-card-item>
-        </v-card>
-        
-        
-        <v-card
-          width="220"
-          class=""
-          elevation="3"
-        >
-          <v-card-item>
-            <v-card-title style="text-transform: uppercase; font-size: 16px">
-              <v-icon
-                icon="mdi-account-circle"
-                start
-              ></v-icon>
-              <span> cake party </span>
-            </v-card-title>
-
-            <v-divider class="mt-1 mb-1"></v-divider>
-
-            <div>
-                <div>
-                  <v-icon icon="mdi-calendar" start size="small"></v-icon>
-                  <span style="font-size: 14px;">02/03/2000</span>
-                </div>
-
-                <div style="text-transform: uppercase; font-size: 12px;">
-                  330 St Row Street
+                  {{ event.text }}
+                  {{ event.adress }}
                 </div>
               </div>
           </v-card-item>
