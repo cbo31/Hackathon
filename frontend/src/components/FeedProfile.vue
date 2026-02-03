@@ -1,29 +1,40 @@
 <script setup>
 
-import { ref } from 'vue'
-
-const posts = ref([
-  {
-  post_id:1, 
-  text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
-  user_id:1,
-  user_name:"Monique Ranou",
-  date:"20/03/2025",
-  srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
-  },
-  {
-  post_id:2, 
-  text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
-  user_id:2,
-  user_name:"Jean MichMich",
-  date:"21/03/2025",
-  srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
-  }
-])
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
 const imageUrl = ref('')
 
 const dialog = ref(false)
+
+const route = useRoute()
+const posts = ref([]) 
+
+// Fonction pour récupérer les posts depuis le backend
+async function getPosts() {
+  const userId = route.params.userId  
+
+  console.log('userId récupéré:', userId)
+  console.log('Type de userId:', typeof userId) 
+  
+  try {
+    const response = await fetch(`http://localhost:8081/api/posts/${userId}`)
+    const data = await response.json()
+
+    console.log('Données reçues du backend:', data)
+
+
+    posts.value = data  // Remplit posts avec les données du backend
+  } catch (error) {
+    console.error('Erreur:', error)
+  }
+}
+
+// Appelle getPosts() automatiquement au chargement
+onMounted(() => {
+  getPosts()
+})
+
 
 // ici modifier la fonction pour afficher les données dans le feed
 const openDialog = () => {
@@ -165,13 +176,13 @@ function publish() {
 
 <!-- AFFICHAGE DES POSTS -->
     <div v-for="post in posts" :key="post.id">
-      <div v-if="post.user_id === parseInt($route.params.userId)">
+      <!--div v-if="post.user_id === parseInt($route.params.userId)"-->
         <v-card class="card">
           <v-card-item>
             <div class="post-header">
 
               <div class="post-user">
-                <v-icon icon="mdi-account" />
+                <v-avatar class="post-usericon" :image="post.user_icon"></v-avatar>
                 <span class="post-username">{{ post.user_name}}</span>
               </div>
 
@@ -191,7 +202,7 @@ function publish() {
               {{ post.text }} 
           </v-card-text>
         </v-card>
-      </div>
+      <!--/div-->
     </div>
 
   </v-sheet>

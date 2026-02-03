@@ -13,18 +13,19 @@ const routes = [
     component: Signin,
   },
   {
-   path:'/home/:userId',
-   component: Home
+    path:'/home/:userId',
+    component: Home, 
+    children: [
+      {
+        path: '',
+        component: FeedPublic,
+      },
+      {
+        path: 'profile',
+        component: FeedProfile,
+      },
+    ]
   },
-  {
-    path:'/feed_public',
-    component: FeedPublic,
-  },
-  {
-    path:'/feed_profile',
-    component: FeedProfile,
-  },
-
 ]
 
 const router = createRouter({

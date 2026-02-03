@@ -1,32 +1,35 @@
 <script setup>
-// Clémeeeeeent
-import { ref } from 'vue'
 
-const posts = ref([
-  {
-  id:1, 
-  text:"Je viens de lancer une nouvelle marque de jambon les enfants regardez ! 🎉",
-  user_id:1,
-  user_name:"Monique Ranou",
-  user_icon:"https://media.ouest-france.fr/v1/pictures/MjAyNTA4MTA2NTlhZGVkNDJmNWJjN2ZkNmEzMzlmYzg0YmRlOTQ?width=1260&height=708&focuspoint=50%2C53&cropresize=1&client_id=bpeditorial&sign=42c623b4d3eaa5126cf55b288d6575eb299b4fd62a3a7df2c96294f033850b57",
-  date:"20/03/2025",
-  srcImg:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50sgw5ZO2wZKoCvZkxsbcmXAOHsw21nmlEw&s"
-  },
-  {
-  id:2, 
-  text:"Hey les cocos ! Je rentre tout juste de vacances, on se prévoit un apéro avec les ptis ?",
-  user_id:2,
-  user_name:"Jean MichMich",
-  user_icon:"https://deguizeo.com/22094-large_default/perruque-et-moustache-beauf-blonds-raides.jpg",
-  date:"21/03/2025",
-  srcImg:"https://cdn.shopify.com/s/files/1/0786/5424/3150/files/be5a45a4-323d-4646-b7f8-009c5cfb23dc_480x480.jpg?v=1720444001"
-  }
-])
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
 const imageUrl = ref('')
-const dialog = ref(false)
-const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
 
+const dialog = ref(false)
+
+const route = useRoute()
+const posts = ref([]) 
+
+// Fonction pour récupérer tous les posts depuis le backend
+async function getAllPosts() { 
+  
+  try {
+    const response = await fetch("http://localhost:8081/api/posts")
+    const data = await response.json()
+
+    console.log('Données reçues du backend:', data)
+
+
+    posts.value = data  // Remplit posts avec les données du backend
+  } catch (error) {
+    console.error('Erreur:', error)
+  }
+}
+
+// Appelle getPosts() automatiquement au chargement
+onMounted(() => {
+  getAllPosts()
+})
 
 // ici modifier la fonction pour afficher les données dans le feed
 const openDialog = () => {
