@@ -1,11 +1,14 @@
 <script setup>
   import { ref } from "vue"
   import router from '/src/router' 
+  import { userEvents } from '/lib/state.mjs'
   import { userId } from "../state.mjs"
+  
 
-  const email = ref()
-  const pwd = ref()
+  const email = ref();
+  const pwd = ref();
   const isError = ref(false)
+  const events = userEvents;
 
   async function handleSignin() {
     const res = await fetch("/api/check_signin", {
@@ -20,12 +23,14 @@
     });
 
     if (!res.ok) {
-      isError.value = true
+      isError.value = true;
       return
     }
 
-    const data = await res.json()
-    router.push(`/home/${data.userId}`)
+    const data = await res.json();
+    events.value = data.events;
+
+    router.push(`/home/${data.userId}`);
   }
 
 </script>

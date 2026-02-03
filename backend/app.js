@@ -16,7 +16,9 @@ app.post('/api/check_signin', async(req, res) => {
   
   if ( user ) {
     //res.sendStatus(200);
-    res.json({userId: user.id})
+    const userEvents = await prisma.event.findMany( { where: { user_id: user.id } });
+    console.log("events :", userEvents);
+    res.json({userId: user.id, events: userEvents })
   } else {
     res.sendStatus(403);
     console.log("user : ", user)
