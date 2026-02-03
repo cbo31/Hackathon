@@ -1,9 +1,11 @@
 import express from 'express'
 import prisma from './prisma.js'
+import cors from 'cors'
 
 const app = express()
 
-app.use(express.json());
+app.use(cors());
+app.use(express.json())
 
 // --------------------  LOGIN  ----------------------------------
 // Check if user is in db
@@ -26,6 +28,44 @@ app.post('/api/check_signin', async(req, res) => {
   
 
 });
+
+
+// --------------------  PUBLICATION D'UN POST  ----------------------------------
+app.post('/api/posts', async (req, res) => {
+  try {
+    const { text, srcImg, userId } = req.body
+
+    // vérifier que les données sont remplies (texte et image) et user existe:
+    const authorId = Number(userId)
+    if (!Number.isInteger(authorId)) {
+      return res.status(400).json({ error: 'Id manquant' })
+    }
+    if (!text || text.trim() === '') {
+      return res.status(400).json({ error: 'Texte manquant' })
+    }
+    if (!srcImg || srcImg.trim() === '') {
+      return res.status(400).json({ error: 'Image manquante' })
+    }
+
+    // création du post
+    const created = await prisma.post.create({
+      data: {
+        text: text.trim(),
+        srcImg: srcImg.trim(),
+        user_id: authorId,
+      }
+    })
+
+    return res.status(201).json(created)
+
+  } catch (err) {
+    console.error(err)
+    return res.status(500).json({ error: 'erreur serveur' })
+  }
+});
+
+
+
 
 
 // ---------------- DONNEES EN DUR POUR L'INSTANT -----------------------------

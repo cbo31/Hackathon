@@ -176,8 +176,8 @@ export type userGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: number
   name: string
-  email: string
-  pwd: string
+  email: string | null
+  pwd: string | null
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -206,8 +206,8 @@ export type userWhereInput = {
   NOT?: Prisma.userWhereInput | Prisma.userWhereInput[]
   id?: Prisma.IntFilter<"user"> | number
   name?: Prisma.StringFilter<"user"> | string
-  email?: Prisma.StringFilter<"user"> | string
-  pwd?: Prisma.StringFilter<"user"> | string
+  email?: Prisma.StringNullableFilter<"user"> | string | null
+  pwd?: Prisma.StringNullableFilter<"user"> | string | null
   posts?: Prisma.PostListRelationFilter
   events?: Prisma.EventListRelationFilter
 }
@@ -215,8 +215,8 @@ export type userWhereInput = {
 export type userOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  pwd?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  pwd?: Prisma.SortOrderInput | Prisma.SortOrder
   posts?: Prisma.postOrderByRelationAggregateInput
   events?: Prisma.eventOrderByRelationAggregateInput
 }
@@ -228,7 +228,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.userWhereInput[]
   NOT?: Prisma.userWhereInput | Prisma.userWhereInput[]
   name?: Prisma.StringFilter<"user"> | string
-  pwd?: Prisma.StringFilter<"user"> | string
+  pwd?: Prisma.StringNullableFilter<"user"> | string | null
   posts?: Prisma.PostListRelationFilter
   events?: Prisma.EventListRelationFilter
 }, "id" | "email">
@@ -236,8 +236,8 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
 export type userOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  pwd?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  pwd?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.userCountOrderByAggregateInput
   _avg?: Prisma.userAvgOrderByAggregateInput
   _max?: Prisma.userMaxOrderByAggregateInput
@@ -251,14 +251,14 @@ export type userScalarWhereWithAggregatesInput = {
   NOT?: Prisma.userScalarWhereWithAggregatesInput | Prisma.userScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"user"> | number
   name?: Prisma.StringWithAggregatesFilter<"user"> | string
-  email?: Prisma.StringWithAggregatesFilter<"user"> | string
-  pwd?: Prisma.StringWithAggregatesFilter<"user"> | string
+  email?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
+  pwd?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
 }
 
 export type userCreateInput = {
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   posts?: Prisma.postCreateNestedManyWithoutAuthorInput
   events?: Prisma.eventCreateNestedManyWithoutAuthorInput
 }
@@ -266,16 +266,16 @@ export type userCreateInput = {
 export type userUncheckedCreateInput = {
   id?: number
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   posts?: Prisma.postUncheckedCreateNestedManyWithoutAuthorInput
   events?: Prisma.eventUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type userUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   posts?: Prisma.postUpdateManyWithoutAuthorNestedInput
   events?: Prisma.eventUpdateManyWithoutAuthorNestedInput
 }
@@ -283,8 +283,8 @@ export type userUpdateInput = {
 export type userUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   posts?: Prisma.postUncheckedUpdateManyWithoutAuthorNestedInput
   events?: Prisma.eventUncheckedUpdateManyWithoutAuthorNestedInput
 }
@@ -292,21 +292,21 @@ export type userUncheckedUpdateInput = {
 export type userCreateManyInput = {
   id?: number
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
 }
 
 export type userUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type userUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type userCountOrderByAggregateInput = {
@@ -347,6 +347,10 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -385,16 +389,16 @@ export type userUpdateOneRequiredWithoutEventsNestedInput = {
 
 export type userCreateWithoutPostsInput = {
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   events?: Prisma.eventCreateNestedManyWithoutAuthorInput
 }
 
 export type userUncheckedCreateWithoutPostsInput = {
   id?: number
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   events?: Prisma.eventUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -416,31 +420,31 @@ export type userUpdateToOneWithWhereWithoutPostsInput = {
 
 export type userUpdateWithoutPostsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.eventUpdateManyWithoutAuthorNestedInput
 }
 
 export type userUncheckedUpdateWithoutPostsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.eventUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type userCreateWithoutEventsInput = {
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   posts?: Prisma.postCreateNestedManyWithoutAuthorInput
 }
 
 export type userUncheckedCreateWithoutEventsInput = {
   id?: number
   name: string
-  email: string
-  pwd: string
+  email?: string | null
+  pwd?: string | null
   posts?: Prisma.postUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -462,16 +466,16 @@ export type userUpdateToOneWithWhereWithoutEventsInput = {
 
 export type userUpdateWithoutEventsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   posts?: Prisma.postUpdateManyWithoutAuthorNestedInput
 }
 
 export type userUncheckedUpdateWithoutEventsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  pwd?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pwd?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   posts?: Prisma.postUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -564,8 +568,8 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    email: string
-    pwd: string
+    email: string | null
+    pwd: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }

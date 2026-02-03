@@ -243,16 +243,16 @@ export type eventOrderByWithRelationInput = {
 
 export type eventWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  date?: Date | string
   AND?: Prisma.eventWhereInput | Prisma.eventWhereInput[]
   OR?: Prisma.eventWhereInput[]
   NOT?: Prisma.eventWhereInput | Prisma.eventWhereInput[]
   title?: Prisma.StringFilter<"event"> | string
+  date?: Prisma.DateTimeFilter<"event"> | Date | string
   adress?: Prisma.StringFilter<"event"> | string
   text?: Prisma.StringFilter<"event"> | string
   user_id?: Prisma.IntFilter<"event"> | number
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
-}, "id" | "date">
+}, "id">
 
 export type eventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -426,10 +426,6 @@ export type eventUncheckedUpdateManyWithoutAuthorNestedInput = {
   update?: Prisma.eventUpdateWithWhereUniqueWithoutAuthorInput | Prisma.eventUpdateWithWhereUniqueWithoutAuthorInput[]
   updateMany?: Prisma.eventUpdateManyWithWhereWithoutAuthorInput | Prisma.eventUpdateManyWithWhereWithoutAuthorInput[]
   deleteMany?: Prisma.eventScalarWhereInput | Prisma.eventScalarWhereInput[]
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type eventCreateWithoutAuthorInput = {
