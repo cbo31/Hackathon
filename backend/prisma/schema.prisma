@@ -16,26 +16,26 @@ datasource db {
 model user {
   id       Int        @default(autoincrement()) @id
   name     String 
-  email    String     @unique
-  pwd      String   
+  email    String?     @unique
+  pwd      String?   
 
   posts     post[]
   events    event[]
 }
 
 model post { 
-  id       Int        @default(autoincrement()) @id
-  text     String
-  user_id  Int 
-
-
+  id        Int        @default(autoincrement()) @id
+  text      String
+  srcImg    String?
+  createdAt DateTime @default(now())  // laure : date de création
+  user_id   Int 
   author    user       @relation(fields: [user_id], references: [id])
 }
 
 model event {
   id       Int        @default(autoincrement()) @id
   title    String 
-  date     DateTime   @unique
+  date     DateTime                   // laure : j'ai enlévé le @unique sinon on pourra pas avoir 2 events le même jour
   adress   String
   text     String
   user_id  Int

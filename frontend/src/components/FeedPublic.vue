@@ -6,6 +6,8 @@ import { useRoute } from 'vue-router'
 const imageUrl = ref('')
 
 const dialog = ref(false)
+const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
+// attention defaultUserIcon sera a corriger
 
 const route = useRoute()
 const posts = ref([]) 
@@ -60,8 +62,9 @@ function resetForm() {
 }
 
 
-function publish() {
+async function publish() {
   // récupérer le texte tapé par le user et l'url de l'image :
+  console.log('Publish cliqué')
   const texte = message.value.trim()
   const url = imageUrl.value.trim()
 
@@ -69,23 +72,44 @@ function publish() {
   if (texte === '' && url === '' && previews.value.length === 0) {
     return
   }
-  // créer une publication
-  const newPost = {
-    id: Date.now(),
-    text: texte,
-    user_id: '666', // récupérer par la suite le vrai user dans la bd
-    user_name: "Laure is the best", // récupérer par la suite le vrai user dans la bd
-    user_icon: defaultUserIcon, // icon par défaut en attendant photo de profil dans la bd
-    date: new Date().toLocaleDateString('fr-FR'),
-    srcImg: url || previews.value[0] || null // 1ère photo si elle existe
+
+  // provisoire : user id 1 en attendant que l'auth soit raccordé proprement (laure) - id 1 a été créé dans Prisma Studio
+  const userId = 1
+  
+  try {
+      const res = await fetch('http://localhost:3004/api/posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: texte, srcImg: url, userId })
+      })
+
+      if (!res.ok) {
+        console.error(await res.text())
+        return
+      }
+
+      const created = await res.json()
+
+    // créer une publication
+    const newPost = {
+      id: created.id,
+      text: created.text,
+      user_id: created.user_id,
+      user_name: "Monique Ranou",          // provisoire
+      user_icon: defaultUserIcon,          // provisoire
+      date: new Date().toLocaleDateString('fr-FR'), // provisoire
+      srcImg: created.srcImg
+    }
+
+    // afficher la publication au début de la liste
+    posts.value.unshift(newPost)
+
+    // fermer et vider le popup
+    dialog.value = false
+    resetForm()
+  } catch(e) {
+    console.error(e)
   }
-
-  // afficher la publication au début de la liste
-  posts.value.unshift(newPost)
-
-  // fermer et vider le popup
-  dialog.value = false
-  resetForm()
 }
 
 </script>

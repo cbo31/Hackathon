@@ -39,18 +39,24 @@ export type PostSumAggregateOutputType = {
 export type PostMinAggregateOutputType = {
   id: number | null
   text: string | null
+  srcImg: string | null
+  createdAt: Date | null
   user_id: number | null
 }
 
 export type PostMaxAggregateOutputType = {
   id: number | null
   text: string | null
+  srcImg: string | null
+  createdAt: Date | null
   user_id: number | null
 }
 
 export type PostCountAggregateOutputType = {
   id: number
   text: number
+  srcImg: number
+  createdAt: number
   user_id: number
   _all: number
 }
@@ -69,18 +75,24 @@ export type PostSumAggregateInputType = {
 export type PostMinAggregateInputType = {
   id?: true
   text?: true
+  srcImg?: true
+  createdAt?: true
   user_id?: true
 }
 
 export type PostMaxAggregateInputType = {
   id?: true
   text?: true
+  srcImg?: true
+  createdAt?: true
   user_id?: true
 }
 
 export type PostCountAggregateInputType = {
   id?: true
   text?: true
+  srcImg?: true
+  createdAt?: true
   user_id?: true
   _all?: true
 }
@@ -174,6 +186,8 @@ export type postGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type PostGroupByOutputType = {
   id: number
   text: string
+  srcImg: string | null
+  createdAt: Date
   user_id: number
   _count: PostCountAggregateOutputType | null
   _avg: PostAvgAggregateOutputType | null
@@ -203,6 +217,8 @@ export type postWhereInput = {
   NOT?: Prisma.postWhereInput | Prisma.postWhereInput[]
   id?: Prisma.IntFilter<"post"> | number
   text?: Prisma.StringFilter<"post"> | string
+  srcImg?: Prisma.StringNullableFilter<"post"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"post"> | Date | string
   user_id?: Prisma.IntFilter<"post"> | number
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
@@ -210,6 +226,8 @@ export type postWhereInput = {
 export type postOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  srcImg?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   author?: Prisma.userOrderByWithRelationInput
 }
@@ -220,6 +238,8 @@ export type postWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.postWhereInput[]
   NOT?: Prisma.postWhereInput | Prisma.postWhereInput[]
   text?: Prisma.StringFilter<"post"> | string
+  srcImg?: Prisma.StringNullableFilter<"post"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"post"> | Date | string
   user_id?: Prisma.IntFilter<"post"> | number
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id">
@@ -227,6 +247,8 @@ export type postWhereUniqueInput = Prisma.AtLeast<{
 export type postOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  srcImg?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   _count?: Prisma.postCountOrderByAggregateInput
   _avg?: Prisma.postAvgOrderByAggregateInput
@@ -241,44 +263,60 @@ export type postScalarWhereWithAggregatesInput = {
   NOT?: Prisma.postScalarWhereWithAggregatesInput | Prisma.postScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"post"> | number
   text?: Prisma.StringWithAggregatesFilter<"post"> | string
+  srcImg?: Prisma.StringNullableWithAggregatesFilter<"post"> | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"post"> | Date | string
   user_id?: Prisma.IntWithAggregatesFilter<"post"> | number
 }
 
 export type postCreateInput = {
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
   author: Prisma.userCreateNestedOneWithoutPostsInput
 }
 
 export type postUncheckedCreateInput = {
   id?: number
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
   user_id: number
 }
 
 export type postUpdateInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.userUpdateOneRequiredWithoutPostsNestedInput
 }
 
 export type postUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type postCreateManyInput = {
   id?: number
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
   user_id: number
 }
 
 export type postUpdateManyMutationInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type postUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user_id?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -295,6 +333,8 @@ export type postOrderByRelationAggregateInput = {
 export type postCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  srcImg?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
 }
 
@@ -306,12 +346,16 @@ export type postAvgOrderByAggregateInput = {
 export type postMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  srcImg?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
 }
 
 export type postMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   text?: Prisma.SortOrder
+  srcImg?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
 }
 
@@ -362,13 +406,21 @@ export type postUncheckedUpdateManyWithoutAuthorNestedInput = {
   deleteMany?: Prisma.postScalarWhereInput | Prisma.postScalarWhereInput[]
 }
 
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
+}
+
 export type postCreateWithoutAuthorInput = {
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
 }
 
 export type postUncheckedCreateWithoutAuthorInput = {
   id?: number
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
 }
 
 export type postCreateOrConnectWithoutAuthorInput = {
@@ -403,26 +455,36 @@ export type postScalarWhereInput = {
   NOT?: Prisma.postScalarWhereInput | Prisma.postScalarWhereInput[]
   id?: Prisma.IntFilter<"post"> | number
   text?: Prisma.StringFilter<"post"> | string
+  srcImg?: Prisma.StringNullableFilter<"post"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"post"> | Date | string
   user_id?: Prisma.IntFilter<"post"> | number
 }
 
 export type postCreateManyAuthorInput = {
   id?: number
   text: string
+  srcImg?: string | null
+  createdAt?: Date | string
 }
 
 export type postUpdateWithoutAuthorInput = {
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type postUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type postUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.StringFieldUpdateOperationsInput | string
+  srcImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -430,6 +492,8 @@ export type postUncheckedUpdateManyWithoutAuthorInput = {
 export type postSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   text?: boolean
+  srcImg?: boolean
+  createdAt?: boolean
   user_id?: boolean
   author?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["post"]>
@@ -437,6 +501,8 @@ export type postSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type postSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   text?: boolean
+  srcImg?: boolean
+  createdAt?: boolean
   user_id?: boolean
   author?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["post"]>
@@ -444,6 +510,8 @@ export type postSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type postSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   text?: boolean
+  srcImg?: boolean
+  createdAt?: boolean
   user_id?: boolean
   author?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["post"]>
@@ -451,10 +519,12 @@ export type postSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type postSelectScalar = {
   id?: boolean
   text?: boolean
+  srcImg?: boolean
+  createdAt?: boolean
   user_id?: boolean
 }
 
-export type postOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "text" | "user_id", ExtArgs["result"]["post"]>
+export type postOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "text" | "srcImg" | "createdAt" | "user_id", ExtArgs["result"]["post"]>
 export type postInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   author?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }
@@ -473,6 +543,8 @@ export type $postPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     text: string
+    srcImg: string | null
+    createdAt: Date
     user_id: number
   }, ExtArgs["result"]["post"]>
   composites: {}
@@ -900,6 +972,8 @@ export interface Prisma__postClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface postFieldRefs {
   readonly id: Prisma.FieldRef<"post", 'Int'>
   readonly text: Prisma.FieldRef<"post", 'String'>
+  readonly srcImg: Prisma.FieldRef<"post", 'String'>
+  readonly createdAt: Prisma.FieldRef<"post", 'DateTime'>
   readonly user_id: Prisma.FieldRef<"post", 'Int'>
 }
     
