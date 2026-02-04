@@ -16,7 +16,7 @@ const posts = ref([])
 async function getAllPosts() { 
   
   try {
-    const response = await fetch("http://localhost:8081/api/posts")
+    const response = await fetch("/api/posts")
     const data = await response.json()
 
     console.log('Données reçues du backend:', data)
@@ -74,10 +74,10 @@ async function publish() {
   }
 
   // provisoire : user id 1 en attendant que l'auth soit raccordé proprement (laure) - id 1 a été créé dans Prisma Studio
-  const userId = 1
+  const userId = 2
   
   try {
-      const res = await fetch('http://localhost:3004/api/posts', {
+      const res = await fetch('/api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: texte, srcImg: url, userId })
@@ -122,7 +122,7 @@ async function publish() {
 <div class="feed">
 
 <v-container style="padding: 0px;">
-  <v-sheet class="pa-4" max-width="720" rounded="xl">
+  <v-sheet class="pa-4" width="700" rounded="xl">
 
 
 <!-- bouton qui ouvre le pop up -->

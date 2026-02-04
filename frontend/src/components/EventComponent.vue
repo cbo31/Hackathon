@@ -20,8 +20,6 @@
 
   const events = userEvents;
   console.log("event a display :", events);
-
-
 </script>
 
 <template>

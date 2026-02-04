@@ -16,7 +16,7 @@ async function getUserName() {
   console.log('Type de userId:', typeof userId) 
   
   try {
-    const response = await fetch(`http://localhost:8081/api/name/${userId}`)
+    const response = await fetch(`/api/name/${userId}`)
     const data = await response.json()
 
     console.log('Données reçues du backend:', data)

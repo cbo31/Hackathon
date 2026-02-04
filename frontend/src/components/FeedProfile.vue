@@ -18,7 +18,7 @@ async function getPosts() {
   console.log('Type de userId:', typeof userId) 
   
   try {
-    const response = await fetch(`http://localhost:8081/api/posts/${userId}`)
+    const response = await fetch(`/api/posts/${userId}`)
     const data = await response.json()
 
     console.log('Données reçues du backend:', data)
@@ -100,8 +100,8 @@ function publish() {
 
 <div class="feed">
 
-<v-container class="py-6">
-  <v-sheet class="mx-auto pa-4" max-width="720" rounded="xl">
+<v-container style="padding: 0px;">
+  <v-sheet class="pa-4" width="700" rounded="xl">
 
 
 <!-- bouton qui ouvre le pop up -->
