@@ -1,11 +1,9 @@
-<!-- frontend/src/components/Menu.vue MENU LATERAL GAUCHE -->
+<!-- frontend/src/components/Menu.vue LEFT SIDE MENU -->
 <script setup>
 import { useRoute } from 'vue-router'
 import { ref, onMounted } from 'vue'
 
 const route = useRoute()
-
-// Fonction pour récupérer le nom du user
 const user = ref('')
 
 async function getUserName() {
@@ -27,7 +25,6 @@ async function getUserName() {
   }
 }
 
-// Appelle getUserName() automatiquement au chargement
 onMounted(() => {
   getUserName()
 })
@@ -38,7 +35,7 @@ onMounted(() => {
         <v-navigation-drawer permanent>
             <v-list-item title="Menu" subtitle=""></v-list-item>
 
-            <!--  ICI !!! Ajouter photo de profil plus tard ... -->
+            <!--  TODO: Add profile picture here -->
 
             <v-list-item class="text-center">
                 <v-list-item-title>

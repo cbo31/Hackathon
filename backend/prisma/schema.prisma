@@ -18,6 +18,7 @@ model user {
   name     String 
   email    String?     @unique
   pwd      String?   
+  img      String?
 
   posts     post[]
   events    event[]

@@ -1,54 +1,41 @@
 <script setup>
 
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 
 const imageUrl = ref('')
-
 const dialog = ref(false)
 const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
-// attention defaultUserIcon sera a corriger
-
-const route = useRoute()
+// Warning : need to modify defaultUserIcon with a true version in Prisma (need to create the user profil picture) - Laure
 const posts = ref([]) 
 
-// Fonction pour récupérer tous les posts depuis le backend
 async function getAllPosts() { 
-  
   try {
     const response = await fetch("/api/posts")
     const data = await response.json()
-
-    console.log('Données reçues du backend:', data)
-
-
-    posts.value = data  // Remplit posts avec les données du backend
+    console.log('Backend datas:', data)
+    posts.value = data  
   } catch (error) {
-    console.error('Erreur:', error)
+    console.error('Error:', error)
   }
 }
-
-// Appelle getPosts() automatiquement au chargement
 onMounted(() => {
   getAllPosts()
 })
 
-// ici modifier la fonction pour afficher les données dans le feed
+
 const openDialog = () => {
   dialog.value = true
 }
 
-// contenu du pop up
+// pop up informations
 const message = ref('')
 const photos = ref([]) 
-const previews = ref([]) // pour afficher les mignatures
+const previews = ref([])
 
 
 function onPhotosChange(files) {
   const arr = Array.isArray(files) ? files : (files ? [files] : [])
   photos.value = arr
-
-  // nettoyer les anciens previews
   previews.value.forEach((u) => URL.revokeObjectURL(u))
   previews.value = arr.map((f) => URL.createObjectURL(f))
 }
@@ -63,48 +50,25 @@ function resetForm() {
 
 
 async function publish() {
-  // récupérer le texte tapé par le user et l'url de l'image :
-  console.log('Publish cliqué')
   const texte = message.value.trim()
   const url = imageUrl.value.trim()
-
-  // si le user ne fait rien : on ne fait rien
+  const userId = 1 // warning : need to be changed with the real userId in database (this one already exists in Prisma Studio) - Laure
   if (texte === '' && url === '' && previews.value.length === 0) {
     return
   }
-
-  // provisoire : user id 1 en attendant que l'auth soit raccordé proprement (laure) - id 1 a été créé dans Prisma Studio
-  const userId = 2
-  
   try {
       const res = await fetch('/api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: texte, srcImg: url, userId })
       })
-
       if (!res.ok) {
         console.error(await res.text())
         return
       }
-
       const created = await res.json()
-
-    // créer une publication
-    const newPost = {
-      id: created.id,
-      text: created.text,
-      user_id: created.user_id,
-      user_name: "Monique Ranou",          // provisoire
-      user_icon: defaultUserIcon,          // provisoire
-      date: new Date().toLocaleDateString('fr-FR'), // provisoire
-      srcImg: created.srcImg
-    }
-
-    // afficher la publication au début de la liste
-    posts.value.unshift(newPost)
-
-    // fermer et vider le popup
+    posts.value.unshift(created)
+  // close the popup :
     dialog.value = false
     resetForm()
   } catch(e) {
@@ -125,7 +89,7 @@ async function publish() {
   <v-sheet class="pa-4" width="700" rounded="xl">
 
 
-<!-- bouton qui ouvre le pop up -->
+<!-- button to open the pop up -->
 
     <v-btn class="faux-input" variant="outlined" @click="openDialog">
       Publier…
@@ -153,7 +117,7 @@ async function publish() {
           placeholder="https://..."
           variant="outlined"
         />
-        <!-- upload photos -->
+        <!-- upload images -->
         <v-file-input
           class="mt-4"
           label="Ajouter des photos"
@@ -187,29 +151,24 @@ async function publish() {
           variant="tonal"
           :disabled="message.trim() === '' && imageUrl.trim() === '' && previews.length === 0"
           @click="publish"
-        >
-          Publier
-        </v-btn>
+        >Publier</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 
 
-<!-- post public -->
+<!-- POSTS DISPLAY -->
     <div v-for="post in posts" :key="post.id">
-      <!-- <div v-if="id_user === userId"> -->
         <v-card class="card">
           <v-card-item>
             <div class="post-header">
 
               <div class="post-user">
-                <!-- <v-icon icon="mdi-account" / -->
-                <v-avatar class="post-usericon" :image="post.user_icon"></v-avatar>
-                <!-- <v-avatar image="https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg"></v-avatar> -->
+                <v-avatar class="post-usericon" :image="post.user_icon ?? defaultUserIcon"></v-avatar>
                 <span class="post-username">{{ post.user_name}}</span>
               </div>
 
-              <span class="post-date">{{ post.date }}</span>
+              <span class="post-date">{{ new Date(post.createdAt).toLocaleDateString('fr-FR') }}</span>
             </div>
           </v-card-item>
 
