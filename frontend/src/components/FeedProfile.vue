@@ -10,7 +10,6 @@ const dialog = ref(false)
 const route = useRoute()
 const posts = ref([]) 
 
-// Fonction pour récupérer les posts depuis le backend
 async function getPosts() {
   const userId = route.params.userId  
 
@@ -24,34 +23,33 @@ async function getPosts() {
     console.log('Données reçues du backend:', data)
 
 
-    posts.value = data  // Remplit posts avec les données du backend
+    posts.value = data  
   } catch (error) {
     console.error('Erreur:', error)
   }
 }
 
-// Appelle getPosts() automatiquement au chargement
+// Automatically call getPosts() on page load
 onMounted(() => {
   getPosts()
 })
 
 
-// ici modifier la fonction pour afficher les données dans le feed
+// Modify this function to display posts in the feed
 const openDialog = () => {
   dialog.value = true
 }
 
-// contenu du pop up
+// pop up content
 const message = ref('')
 const photos = ref([]) 
-const previews = ref([]) // pour afficher les mignatures
+const previews = ref([]) 
 
 
 function onPhotosChange(files) {
   const arr = Array.isArray(files) ? files : (files ? [files] : [])
   photos.value = arr
 
-  // nettoyer les anciens previews
   previews.value.forEach((u) => URL.revokeObjectURL(u))
   previews.value = arr.map((f) => URL.createObjectURL(f))
 }
@@ -64,30 +62,31 @@ function resetForm() {
   previews.value = []
 }
 
-function publish() {
-  // récupérer le texte tapé par le user et l'url de l'image :
+async function publish() {
   const texte = message.value.trim()
   const url = imageUrl.value.trim()
-
-  // si le user ne fait rien : on ne fait rien
+  const userId = 1 // warning : need to be changed with the real userId in database (this one already exists in Prisma Studio) - Laure
   if (texte === '' && url === '' && previews.value.length === 0) {
     return
   }
-  // créer une publication
-  const newPost = {
-    id: Date.now(),
-    text: texte,
-    user_id: "Laure is the best", // récupérer par la suite le vrai user dans la bd
-    date: new Date().toLocaleDateString('fr-FR'),
-    srcImg: url || previews.value[0] || null // 1ère photo si elle existe
+  try {
+      const res = await fetch('/api/posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: texte, srcImg: url, userId })
+      })
+      if (!res.ok) {
+        console.error(await res.text())
+        return
+      }
+      const created = await res.json()
+    posts.value.unshift(created)
+  // close the popup :
+    dialog.value = false
+    resetForm()
+  } catch(e) {
+    console.error(e)
   }
-
-  // afficher la publication au début de la liste
-  posts.value.unshift(newPost)
-
-  // fermer et vider le popup
-  dialog.value = false
-  resetForm()
 }
 
 
@@ -104,7 +103,7 @@ function publish() {
   <v-sheet class="pa-4" width="700" rounded="xl">
 
 
-<!-- bouton qui ouvre le pop up -->
+<!-- button to open the pop up -->
 
     <v-btn class="faux-input" variant="outlined" @click="openDialog">
       Publier…
@@ -134,7 +133,7 @@ function publish() {
           variant="outlined"
         />
 
-        <!-- ajout photos -->
+        <!-- add images -->
         <v-file-input
           class="mt-4"
           label="Ajouter des photos"
@@ -174,7 +173,7 @@ function publish() {
     </v-card>
   </v-dialog>
 
-<!-- AFFICHAGE DES POSTS -->
+<!-- POSTS DISPLAY -->
     <div v-for="post in posts" :key="post.id">
       <!--div v-if="post.user_id === parseInt($route.params.userId)"-->
         <v-card class="card">
