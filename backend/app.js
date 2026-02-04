@@ -18,9 +18,7 @@ app.post('/api/check_signin', async(req, res) => {
   
   if ( user ) {
     //res.sendStatus(200);
-    const userEvents = await prisma.event.findMany( { where: { user_id: user.id } });
-    console.log("events :", userEvents);
-    res.json({userId: user.id, events: userEvents })
+    res.json({ userId: user.id })
   } else {
     res.sendStatus(403);
     console.log("user : ", user)
@@ -133,6 +131,15 @@ app.get('/api/name/:userId', async (req, res) => {
     }
     res.json(user)
 })
+
+
+// ---------------- LOAD EVENTS -----------------------------
+app.get('/api/:userId/load_events', async (req, res) => {
+  const userId = parseInt(req.params.userId);
+  const userEvents = await prisma.event.findMany( { where: { user_id: userId } });
+
+  res.json(userEvents);
+});
 
 
 const PORT = process.env.PORT || 3004

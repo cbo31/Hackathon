@@ -1,5 +1,23 @@
 <script setup>
-  import { userEvents } from '/lib/state.mjs';
+  import { onMounted, ref } from 'vue';
+  import { useRoute } from 'vue-router';
+
+  const route = useRoute();
+  const userId = route.params.userId;
+
+  const events = ref([]);
+
+  onMounted( async () => {
+    const res = await fetch(`/api/${userId}/load_events`);
+    const data = await res.json();
+    console.log("fetch donne : ", data);
+
+    events.value = data;
+  })
+  
+  
+
+  //const events = res;
 
   // const events = [
   //   {"id": 1,
@@ -18,8 +36,6 @@
   //   },
   // ]
 
-  const events = userEvents;
-  console.log("event a display :", events);
 </script>
 
 <template>
