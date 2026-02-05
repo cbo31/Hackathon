@@ -36,11 +36,12 @@ const dialogEvent = ref(false);
 
 
 <template>
-  <v-layout class="rounded rounded-md border d-flex flex-wrap">
-    <v-app-bar title="The Old One" style="text-transform: uppercase;"></v-app-bar>
+  <div class="page-wrapper">
+  <v-layout class="custom-layout">
+    <v-app-bar title="The Old One" style="text-transform: uppercase;" class="custom-appBar" absolute permanent></v-app-bar>
 
     <div class="d-flex flex-wrap">
-    <v-navigation-drawer>
+    <v-navigation-drawer absolute permanent>
 
       <v-list nav>
 
@@ -95,7 +96,7 @@ const dialogEvent = ref(false);
     </div>
 
     <v-main>
-      <v-container class="d-flex justify-space-between">
+      <v-container class="d-flex ga-3">
         <router-view />
         <EventComponent/>
       </v-container>
@@ -103,4 +104,24 @@ const dialogEvent = ref(false);
 
     <CreateEventComponent v-model="dialogEvent" />
   </v-layout>
+  </div>
 </template>
+
+<style scoped>
+.page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.custom-layout {
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  min-height: 100vh;
+}
+
+.custom-appBar {
+  width: 100%;
+}
+</style>
