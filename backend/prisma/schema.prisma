@@ -28,7 +28,7 @@ model post {
   id        Int        @default(autoincrement()) @id
   text      String
   srcImg    String?
-  createdAt DateTime @default(now())  // laure : date de création
+  createdAt DateTime @default(now())  
   user_id   Int 
   author    user       @relation(fields: [user_id], references: [id])
 }
@@ -36,7 +36,7 @@ model post {
 model event {
   id       Int        @default(autoincrement()) @id
   title    String 
-  date     DateTime                   // laure : j'ai enlévé le @unique sinon on pourra pas avoir 2 events le même jour
+  date     DateTime                   
   adress   String
   text     String
   user_id  Int

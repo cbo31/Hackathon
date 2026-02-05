@@ -1,9 +1,10 @@
 <script setup>
 
 import { ref, onMounted } from 'vue'
-import { userId } from "../state.mjs"
+import { useRoute } from 'vue-router'
 
 
+const userId = ref()
 const imageUrl = ref('')
 const dialog = ref(false)
 const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
@@ -21,6 +22,8 @@ async function getAllPosts() {
   }
 }
 onMounted(() => {
+  const route = useRoute()
+  userId.value = route.params.userId
   getAllPosts()
 })
 
@@ -92,7 +95,6 @@ async function publish() {
 <template>
 
 <div class="feed">
-
 <v-container style="padding: 0px;">
   <v-sheet class="pa-4" width="700" rounded="xl">
 
@@ -181,14 +183,9 @@ async function publish() {
           </v-card-item>
 
           <v-card-text>
-              <div style="display:flex; gap:12px;">
-                  <div style="flex:1; height:220px; overflow:hidden; border-radius:16px;">
-                  <img
-                      v-if="post.srcImg"
-                      :src="post.srcImg"
-                      style="object-fit:cover; display:block;"/>
-                  </div>
-              </div>
+            <div class="post-image" v-if="post.srcImg">
+              <img :src="post.srcImg" alt="" />
+            </div>
               <br/> <br/>
               {{ post.text }} 
           </v-card-text>
