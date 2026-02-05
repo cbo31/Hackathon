@@ -83,6 +83,10 @@ body {
   margin: 0 auto;
 }
 
+.titre {
+  color: #C45A3B !important;
+}
+
 /* ===== BOUTON PUBLIER ===== */
 .v-btn.faux-input {
   border-color: #C45A3B !important;
