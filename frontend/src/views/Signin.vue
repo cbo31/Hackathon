@@ -2,7 +2,6 @@
   import { ref } from "vue"
   import router from '/src/router' 
   import { userEvents } from '/lib/state.mjs'
-  import { userId } from "../state.mjs"
   
 
   const email = ref();

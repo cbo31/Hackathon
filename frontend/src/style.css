@@ -24,7 +24,7 @@ body {
 }
 
 
-/* ================== CONTENEUR ================== */
+/* ================== CONTAINER ================== */
 .box {
   width: 100%;
   max-width: 400px;
@@ -57,20 +57,20 @@ body {
 }
 
 
-/* ================== BOUTON ================== */
+/* ================== BUTTON ================== */
 .bouton-continue {
   width: 100%;
-  max-width: 260px;       /* largeur du bouton */
-  padding: 14px 0;        /* espace à l'intérieur du bouton */
+  max-width: 260px;      
+  padding: 14px 0;       
   background-color: #C45A3B;
   color: white;
   font-size: 16px;
   font-weight: 600;
   border: none;
-  border-radius: 12px;    /* arrondi du bouton */
-  cursor: pointer;        /* affiche le curseur main quand on passe la souris */
+  border-radius: 12px;    
+  cursor: pointer;        
   text-align: center;
-  margin-top: 20px;       /* espace au-dessus du bouton */
+  margin-top: 20px;       
 }
 
 .bouton-continue:hover {
@@ -95,7 +95,7 @@ body {
 
 }
 
-/* ===== CARDS DES POSTS ===== */
+/* ===== CARDS POSTS ===== */
 .v-card.card {
   border: 1px solid #C45A3B !important;
   border-radius: 14px;
@@ -104,7 +104,7 @@ body {
 }
 
 
-/* ===== HEADER POST : nom à gauche, date à droite ===== */
+/* ===== HEADER POST ===== */
 .post-header {
   display: flex;
   align-items: center;
@@ -125,3 +125,20 @@ body {
   font-size: 0.85rem;
   opacity: 0.6;
 }
+
+/* ===== POSTS IMAGES ===== */
+
+.post-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.post-image img {
+  display: block;
+  max-width: 100%;      
+  max-height: 320px;    
+  height: auto;         
+  border-radius: 16px;  
+}
+
+

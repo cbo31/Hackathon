@@ -114,15 +114,15 @@ app.post('/api/posts', async (req, res) => {
     if (!text || text.trim() === '') {
       return res.status(400).json({ error: 'Texte manquant' })
     }
-    if (!srcImg || srcImg.trim() === '') {
-      return res.status(400).json({ error: 'Image manquante' })
-    }
+    // if (!srcImg || srcImg.trim() === '') {
+    //   return res.status(400).json({ error: 'Image manquante' })
+    // }
 
     // post creation :
     const created = await prisma.post.create({
       data: {
         text: text.trim(),
-        srcImg: srcImg.trim(),
+        srcImg: srcImg && srcImg.trim(),
         user_id: authorId,
       }
     })
