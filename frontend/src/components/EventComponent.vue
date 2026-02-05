@@ -42,24 +42,26 @@
 <template>
   <!--<v-container class="py-6 d-flex align-center">-->
     
-    <v-sheet class="mx-auto" rounded="xl" auto-grow width="270" elevation="2" color="#FAF9F7">
+    <v-sheet class="mx-auto" rounded="xl" auto-grow width="270" elevation="2">
       <div class="d-flex flex-wrap justify-center ga-4">
         <div 
           style="font-size: 20px;"
-          class="mt-4"
-        >EVENTS</div>
+          class="mt-4 titre"
+        >EVENEMENTS</div>
 
         <v-divider size="small"></v-divider>
 
         <v-card v-for="event in events" :key="event.id"
           width="220"
           class=""
+          rounded="xl"
           elevation="3"
         >
           <v-card-item>
-            <v-card-title style="text-transform: uppercase; font-size: 16px">
+            <v-card-title class="titre" style="text-transform: uppercase; font-size: 16px">
               <v-icon
                 icon="mdi-account-circle"
+                class="titre"
                 start
               ></v-icon>
               <span>{{ event.title }}</span>
@@ -69,8 +71,8 @@
 
             <div>
                 <div>
-                  <v-icon icon="mdi-calendar" start size="small"></v-icon>
-                  <span style="font-size: 14px;">{{ event.date.split('T')[0] }}</span>
+                  <v-icon icon="mdi-calendar" start size="small" class="text-grey-darken-1"></v-icon>
+                  <span style="font-size: 14px;" >{{ event.date.split('T')[0] }}</span>
                 </div>
 
                 <div style="text-transform: uppercase; font-size: 12px;">
@@ -78,7 +80,7 @@
                 </div>
 
                 <div v-if="event.adress !== ''" style="text-transform: uppercase; font-size: 12px;">
-                  <v-icon icon="mdi-map-marker" start size="small"></v-icon>
+                  <v-icon icon="mdi-map-marker" start size="small" class="text-grey-darken-1"></v-icon>
                   {{ event.adress }}
                 </div>
               </div>

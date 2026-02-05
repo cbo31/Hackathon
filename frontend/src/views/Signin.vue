@@ -43,13 +43,13 @@
 
     <v-sheet 
       width="340"
-      height="450"
+      height="470"
       elevation="16"
       color="#FAF9F7"
       rounded="xl"
       class="pa-4"
     >
-      <h3 class="text-center mt-4 mb-4 text-grey-darken-3">Avec THE OLD ONE, partagez et restez en contact avec vos proche.</h3>
+      <h3 class="text-center mt-4 mb-4 text-grey-darken-3">Avec THE OLD ONE, partagez et restez en contact avec vos proches, et uniquement vos proches.</h3>
     
       <div class="d-flex flex-column align-center pa-6">
         <v-form @submit.prevent="handleSignin" class="text-center">

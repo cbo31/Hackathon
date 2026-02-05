@@ -43,7 +43,7 @@
       <h3 class="text-center ma-10 mt-10 mb-10 text-grey-darken-3">Entrez le code reçu sur votre boîte mail.</h3>
     
       <div class="d-flex flex-column align-center">
-        <v-form @submit.prevent="handleVerifyCode">
+        <v-form @submit.prevent="handleVerifyCode" class="d-flex flex-column align-center">
           <v-text-field
             v-model="code"
             label="Entrez le code ici"

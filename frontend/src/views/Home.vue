@@ -47,7 +47,7 @@ const dialogEvent = ref(false);
         <!--  Here !!! Add profile picture later ... -->
 
         <v-list-item class="text-center">
-          <v-list-item-title>
+          <v-list-item-title class="text-h6 titre">
             {{ user?.name }}
           </v-list-item-title>
         </v-list-item>
@@ -57,6 +57,7 @@ const dialogEvent = ref(false);
         <v-list-item 
           prepend-icon="mdi-home"
           link title="Accueil"
+          class="text-grey-darken-3"
           :to="`/home/${route.params.userId}`"
           exact
         />
@@ -64,12 +65,21 @@ const dialogEvent = ref(false);
         <v-list-item 
           prepend-icon="mdi-account"
           link title="Mon profil"
+          class="text-grey-darken-3"
           :to="`/home/${route.params.userId}/profile`"
+        />
+        
+        <v-list-item
+          prepend-icon="mdi-calendar-plus"
+          title="Créer un événement"
+          class="text-grey-darken-3"
+          @click="dialogEvent = true"
         />
             
         <v-list-item
           prepend-icon="mdi-account-group"
           title="Famille"
+          class="text-grey-darken-3"
           disabled
         />
 
@@ -77,12 +87,6 @@ const dialogEvent = ref(false);
           prepend-icon="mdi-message"
           title="Messagerie"
           disabled
-        />
-
-        <v-list-item
-          prepend-icon="mdi-calendar-plus"
-          title="Créer un événement"
-          @click="dialogEvent = true"
         />
 
         <v-list-item
