@@ -192,9 +192,13 @@ app.get('/api/posts', async(req, res) => {
 })
 
 // To get all a user posts
-app.get('/api/posts/:userId', (req, res) => {
-  const userId = parseInt(req.params.userId)
-  const userPosts = posts.filter(post => post.user_id === userId)
+app.get('/api/posts/:userId', async (req, res) => {
+  const userId = Number(req.params.userId)
+
+  const userPosts = await prisma.post.findMany({
+    where: { user_id: userId },
+    orderBy: { createdAt: 'desc' }
+  })
   res.json(userPosts)
 })
 
