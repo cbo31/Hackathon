@@ -1,18 +1,20 @@
 <script setup>
 
 import { ref, onMounted } from 'vue'
+import { userId } from "../state.mjs"
+
 
 const imageUrl = ref('')
 const dialog = ref(false)
 const defaultUserIcon = 'https://resize.elle.fr/article/var/plain_site/storage/images/loisirs/cinema/news/avatar-2-une-premiere-bande-annonce-en-mai-4010741/96462268-1-fre-FR/Avatar-2-une-premiere-bande-annonce-en-mai.jpg'
 // Warning : need to modify defaultUserIcon with a true version in Prisma (need to create the user profil picture) - Laure
 const posts = ref([]) 
+const currentUserId = ref(null)
 
 async function getAllPosts() { 
   try {
     const response = await fetch("/api/posts")
     const data = await response.json()
-    console.log('Backend datas:', data)
     posts.value = data  
   } catch (error) {
     console.error('Error:', error)
@@ -52,7 +54,13 @@ function resetForm() {
 async function publish() {
   const texte = message.value.trim()
   const url = imageUrl.value.trim()
-  const userId = 1 // warning : need to be changed with the real userId in database (this one already exists in Prisma Studio) - Laure
+  const authorId = userId.value
+
+  if (!authorId) {
+    console.error('No connected user')
+    return
+  }
+
   if (texte === '' && url === '' && previews.value.length === 0) {
     return
   }
@@ -60,7 +68,7 @@ async function publish() {
       const res = await fetch('/api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: texte, srcImg: url, userId })
+        body: JSON.stringify({ text: texte, srcImg: url, userId: authorId})
       })
       if (!res.ok) {
         console.error(await res.text())
