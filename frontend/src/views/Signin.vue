@@ -27,7 +27,6 @@
     }
 
     const data = await res.json();
-    userId.value = data.userId
 
     router.push(`/home/${data.userId}`);
   }
