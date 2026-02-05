@@ -1,4 +1,3 @@
-<!-- frontend/src/components/Menu.vue MENU LATERAL GAUCHE -->
 <script setup>
 import { useRoute } from 'vue-router'
 import { ref, onMounted } from 'vue'
@@ -6,8 +5,6 @@ import EventComponent from '/src/components/EventComponent.vue';
 import CreateEventComponent from '/src/components/CreateEventComponent.vue';
 
 const route = useRoute()
-
-// Récupérer le nom du user
 const user = ref('')
 
 async function getUserName() {
@@ -28,7 +25,7 @@ async function getUserName() {
   }
 }
 
-// Appelle getUserName() automatiquement au chargement
+// call getUserName() automaticly on loading
 onMounted(() => {
   getUserName()
 })
@@ -47,7 +44,7 @@ const dialogEvent = ref(false);
 
       <v-list nav>
 
-        <!--  ICI !!! Ajouter photo de profil plus tard ... -->
+        <!--  Here !!! Add profile picture later ... -->
 
         <v-list-item class="text-center">
           <v-list-item-title>
@@ -61,6 +58,7 @@ const dialogEvent = ref(false);
           prepend-icon="mdi-home"
           link title="Accueil"
           :to="`/home/${route.params.userId}`"
+          exact
         />
 
         <v-list-item 
@@ -98,7 +96,6 @@ const dialogEvent = ref(false);
 
     <v-main>
       <v-container class="d-flex justify-space-between">
-        <!-- Menu /-->
         <router-view />
         <EventComponent/>
       </v-container>
