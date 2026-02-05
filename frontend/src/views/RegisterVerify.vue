@@ -33,13 +33,14 @@
 
     <v-sheet 
       width="325"
-      height="375"
+      height="410"
       elevation="16"
       color="#FAF9F7"
+      rounded="xl"
     >
-      <h3 class="ma-10 mt-10 mb-10">{{ authMail }}</h3>
+      <h3 class="text-center ma-10 mt-10 mb-10 text-grey-darken-2">{{ authMail }}</h3>
 
-      <h3 class="ma-10 mt-10 mb-10">Entrez le code reçu sur votre boîte mail.</h3>
+      <h3 class="text-center ma-10 mt-10 mb-10 text-grey-darken-3">Entrez le code reçu sur votre boîte mail.</h3>
     
       <div class="d-flex flex-column align-center">
         <v-form @submit.prevent="handleVerifyCode">
@@ -57,7 +58,8 @@
           <div class="d-flex justify-center">
             <v-btn
             color="#C45A3B"
-            width="100"
+            width="150"
+            class="mb-3"
             type="submit"
             >
             Continuer

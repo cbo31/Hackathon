@@ -41,45 +41,50 @@
     <h1 class="mb-16" style="text-transform: uppercase;">the old one</h1>
 
     <v-sheet 
-      width="325"
-      height="365"
+      width="340"
+      height="450"
       elevation="16"
       color="#FAF9F7"
+      rounded="xl"
+      class="pa-4"
     >
-      <h2 class="text-center mt-4 mb-4">Sign In</h2>
+      <h3 class="text-center mt-4 mb-4 text-grey-darken-3">Avec THE OLD ONE, partagez et restez en contact avec vos proche.</h3>
     
-      <div class="d-flex flex-column align-center">
-        <v-form @submit.prevent="handleSignin">
+      <div class="d-flex flex-column align-center pa-6">
+        <v-form @submit.prevent="handleSignin" class="text-center">
           <v-text-field
             v-model="email"
-            label="EMAIL"
+            label="Email"
             variant="outlined"
             width="225"
             density="compact"
-            class="mb-3"
+            class="mb-3 mb-3 mx-auto"
+            
           ></v-text-field>
           <v-text-field
             v-model="pwd"
-            label="PASSWORD"
+            label="Mot de passe"
             variant="outlined"
             width="225"
             density="compact"
-            class="mb-6"
+            class="mb-4 mb-3 mx-auto"
           ></v-text-field>
+
+          <div class="warning" v-if="isError">Email ou mot de passe incorrecte</div>
 
           <div class="d-flex flex-column align-center ga-4">
             <v-btn
             color="#C45A3B"
-            width="100"
+            width="160"
             type="submit"
             >
-            sign in
+            Se connecter
             </v-btn>
 
             <v-btn
               variant="text"
               color="#C45A3B"
-              width="100"
+              width="160"
               to="/register"
             >
               S'inscrire

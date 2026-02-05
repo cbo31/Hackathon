@@ -35,22 +35,23 @@
     <h1 class="mb-16" style="text-transform: uppercase;">the old one</h1>
 
     <v-sheet 
-      width="325"
-      height="500"
+      width="340"
+      height="560"
       elevation="16"
       color="#FAF9F7"
+      rounded="xl"
     >
-      <h3 class="ma-10 mt-10 mb-10">{{ authMail }}</h3>
+      <h3 class="text-center ma-10 mt-10 mb-10 text-grey-darken-2">{{ authMail }}</h3>
 
-      <h3 class="ma-10 mt-10 mb-10">Renseignez les champs pour finaliser l'inscription</h3>
+      <h3 class="text-center ma-10 mt-10 mb-10 text-grey-darken-3">Renseignez les champs pour finaliser l'inscription</h3>
     
       <div class="d-flex flex-column align-center">
-        <v-form @submit.prevent="registration">
+        <v-form @submit.prevent="registration" class="d-flex flex-column align-center">
           <v-text-field
             v-model="name"
             label="Votre nom"
             variant="outlined"
-            width="225"
+            width="250"
             density="compact"
             class="mb-3"
           ></v-text-field>
@@ -59,7 +60,7 @@
             v-model="password1"
             label="Mot de passe"
             variant="outlined"
-            width="225"
+            width="250"
             density="compact"
             class="mb-3"
             :type="showPassword1 ? 'text' : 'password'"
@@ -71,9 +72,9 @@
             v-model="password2"
             label="Validez le mot de passe"
             variant="outlined"
-            width="225"
+            width="250"
             density="compact"
-            class="mb-3"
+            class="mb-4"
             :type="showPassword2 ? 'text' : 'password'"
             :append-inner-icon="showPassword2 ? 'mdi-eye-off' : 'mdi-eye'"
             @click:append-inner="showPassword2 = !showPassword2"
@@ -84,7 +85,7 @@
           <div class="d-flex justify-center">
             <v-btn
             color="#C45A3B"
-            width="250"
+            width="230"
             type="submit"
             >
             finaliser l'inscription
