@@ -6,7 +6,7 @@ import EventComponent from '/src/components/EventComponent.vue';
 
 const route = useRoute()
 
-// Fonction pour récupérer le nom du user
+// Récupérer le nom du user
 const user = ref('')
 
 async function getUserName() {
@@ -21,7 +21,6 @@ async function getUserName() {
 
     console.log('Données reçues du backend:', data)
 
-
     user.value = data
   } catch (error) {
     console.error('Erreur:', error)
@@ -35,23 +34,6 @@ onMounted(() => {
 
 </script>
 
-<!--<template>
-  <v-layout class="rounded rounded-md border d-flex flex-wrap">
-    <v-app-bar title="The Old One" style="text-transform: uppercase;"></v-app-bar>
-      <div class="d-flex justify-right">
-        <v-app>
-          <Menu ></Menu>
-        </v-app>
-        <v-main>
-          <FeedPublic />
-          <EventComponent />
-        </v-main>
-      </div>
-    </v-layout>
-</template>-->
-
-
-
 
 <template>
   <v-layout class="rounded rounded-md border d-flex flex-wrap">
@@ -59,13 +41,14 @@ onMounted(() => {
 
     <div class="d-flex flex-wrap">
     <v-navigation-drawer>
+
       <v-list nav>
 
         <!--  ICI !!! Ajouter photo de profil plus tard ... -->
 
         <v-list-item class="text-center">
           <v-list-item-title>
-            {{ user.name }}
+            {{ user?.name }}
           </v-list-item-title>
         </v-list-item>
 
