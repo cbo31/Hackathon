@@ -4,6 +4,7 @@
   import { authMail } from "../../lib/state.mjs";
 
   const email = ref();
+  const error = ref(false)
     
   async function handleVerify(){
     const res = await fetch('/api/check_register', {
@@ -36,8 +37,10 @@
       height="315"
       elevation="16"
       color="#FAF9F7"
+      rounded="xl"
+      class="pa-2"
     >
-      <h2 class="text-center mt-10 mb-10">Rejoignez <span class="mb-16" style="text-transform: uppercase;">the old one</span> aujourd'hui !</h2>
+      <h3 class="text-center mt-10 mb-10 text-grey-darken-3">Rejoignez <span class="mb-16" style="text-transform: uppercase;">the old one</span> aujourd'hui !</h3>
     
       <div class="d-flex flex-column align-center">
         <v-form @submit.prevent="handleVerify">
@@ -53,7 +56,7 @@
           <div class="d-flex justify-center">
             <v-btn
             color="#C45A3B"
-            width="100"
+            width="150"
             type="submit"
             >
             Continuer
