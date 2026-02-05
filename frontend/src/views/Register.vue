@@ -38,7 +38,7 @@
       elevation="16"
       color="#FAF9F7"
       rounded="xl"
-      class="pa-2"
+      class="pa-2 auth-sheet"
     >
       <h3 class="text-center mt-10 mb-10 text-grey-darken-3">Rejoignez <span class="mb-16" style="text-transform: uppercase;">the old one</span> aujourd'hui !</h3>
     

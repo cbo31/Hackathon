@@ -77,6 +77,11 @@ body {
   background-color: #D8765B;
 }
 
+/* ===== REGISTER SHEET ===== */
+.auth-sheet {
+  min-height: 420px;
+}
+
 /* ===== PAGE FEED ===== */
 .feed {
   max-width: 720px;
