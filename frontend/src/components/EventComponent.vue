@@ -41,7 +41,7 @@
 <template>
   <!--<v-container class="py-6 d-flex align-center">-->
     
-    <v-sheet class="mx-auto" rounded="xl" height="793" width="270" elevation="2" color="#FAF9F7">
+    <v-sheet class="mx-auto" rounded="xl" auto-grow width="270" elevation="2" color="#FAF9F7">
       <div class="d-flex flex-wrap justify-center ga-4">
         <div 
           style="font-size: 20px;"

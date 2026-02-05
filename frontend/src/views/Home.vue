@@ -3,6 +3,7 @@
 import { useRoute } from 'vue-router'
 import { ref, onMounted } from 'vue'
 import EventComponent from '/src/components/EventComponent.vue';
+import CreateEventComponent from '/src/components/CreateEventComponent.vue';
 
 const route = useRoute()
 
@@ -31,6 +32,8 @@ async function getUserName() {
 onMounted(() => {
   getUserName()
 })
+
+const dialogEvent = ref(false);
 
 </script>
 
@@ -81,7 +84,7 @@ onMounted(() => {
         <v-list-item
           prepend-icon="mdi-calendar-plus"
           title="Créer un événement"
-          disabled
+          @click="dialogEvent = true"
         />
 
         <v-list-item
@@ -100,5 +103,7 @@ onMounted(() => {
         <EventComponent/>
       </v-container>
     </v-main>
+
+    <CreateEventComponent v-model="dialogEvent" />
   </v-layout>
 </template>

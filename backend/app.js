@@ -221,6 +221,24 @@ app.get('/api/:userId/load_events', async (req, res) => {
 });
 
 
+// ---------------- SAVE NEW EVENT -----------------------------
+app.post('/api/:userId/save_event', async (req, res) => {
+  const { eventTitle, eventText, eventDate, eventAddress, userId } = req.body;
+
+  const save = await prisma.event.create({
+    data: {
+      title: eventTitle,
+      date: eventDate,
+      text: eventText,
+      adress: eventAddress,
+      user_id: parseInt(userId),
+    }
+  });
+
+  return res.sendStatus(200);
+
+});
+
 const PORT = process.env.PORT || 3004
 app.listen(PORT, () => {
   console.log(`Server listening on port http://localhost:${PORT}`);
