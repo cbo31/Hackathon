@@ -38,9 +38,8 @@ const dialogEvent = ref(false);
 <template>
   <div class="page-wrapper">
   <v-layout class="custom-layout">
-    <v-app-bar title="The Old One" style="text-transform: uppercase;" class="custom-appBar" absolute permanent></v-app-bar>
+    <v-app-bar title="The Old One" style="text-transform: uppercase;" class="custom-appBar" absolute permanent />
 
-    <div class="d-flex flex-wrap">
     <v-navigation-drawer absolute permanent>
 
       <v-list nav>
@@ -93,7 +92,6 @@ const dialogEvent = ref(false);
         />
       </v-list>
     </v-navigation-drawer>
-    </div>
 
     <v-main>
       <v-container class="d-flex ga-3">
