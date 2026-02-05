@@ -1,11 +1,16 @@
 import express from 'express'
 import prisma from './prisma.js'
 import cors from 'cors'
+//import bcrypt from 'bcryptjs';
+//import cookieParser from 'cookie-parser';
+//import { sendMail, getRandomCode } from './utilities.mjs'
 
 const app = express()
+//const email2code = {};
 
 app.use(cors());
 app.use(express.json())
+//app.use(cookieParser())
 
 // --------------------  LOGIN  ----------------------------------
 // Check if user is in db
@@ -23,6 +28,77 @@ app.post('/api/check_signin', async(req, res) => {
     res.sendStatus(403);
     console.log("user : ", user)
   }
+});
+
+// --------------------  REGISTER  ----------------------------------
+
+// Check if user is not in db yet, with a code (code not fonctional)
+app.post('/api/check_register', async(req, res) => {
+    const email = req.body.email.toLowerCase();
+    const userList = await prisma.user.findMany({
+        where : {email}
+    })
+    console.log('userList', userList)
+
+    if (userList.length === 0) {   // send mail with code if user isn't in db
+        /* const code = getRandomCode().toString();
+        email2code[email] = code;
+        await sendMail({
+            to: email,
+            subject:'code de vérification',
+            html:`Code à entrer : ${code}`,
+        });
+        console.log({email2code}); */
+        res.sendStatus(200);
+    } 
+    //res.cookie('codeWait','code60s', {maxAge:60000});
+    res.sendStatus(403); 
+});
+
+// Check received code
+app.post('/api/check_register_code', (req, res) => {
+  const { email, code } = req.body;
+  //let attempts = req.body.attempts;S
+  //console.log(email2code);
+  console.log(email);
+  //console.log(req.cookies.codeWait);
+  //console.log(attempts);
+  const codeReceived = '1234';
+
+  //if (attempts < 2) {
+      //if (req.cookies.codeWait) {
+          //if (code === email2code[email]) { 
+          if (code === codeReceived) { 
+            res.sendStatus(200);
+          } else {
+          //attempts ++;
+          console.log("code not ok : => 1234")
+          res.sendStatus(403);
+          }
+      //} else {
+        //console.log("Time out")
+        //res.sendStatus(403);
+      //}
+  //} else {
+  //    res.sendStatus(403);
+  //}
+});
+
+// Verify same passwords and add user in db
+app.post('/api/check_name_password', async(req, res) => {   
+  const { email, name, password1, password2 } = req.body;
+  if (password1 === password2) {
+      //const hashedPassword = await bcrypt.hash(password1, 4)
+      await prisma.user.create({data: {
+          name, 
+          email, 
+          //pwd : hashedPassword}});
+          pwd : password1
+      }});
+      res.sendStatus(200);
+  } else {
+      res.sendStatus(403);
+  }  
 });
 
 

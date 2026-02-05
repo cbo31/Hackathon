@@ -42,7 +42,7 @@
 
     <v-sheet 
       width="325"
-      height="315"
+      height="365"
       elevation="16"
       color="#FAF9F7"
     >
@@ -67,7 +67,7 @@
             class="mb-6"
           ></v-text-field>
 
-          <div class="d-flex justify-center">
+          <div class="d-flex flex-column align-center ga-4">
             <v-btn
             color="#C45A3B"
             width="100"
@@ -75,6 +75,16 @@
             >
             sign in
             </v-btn>
+
+            <v-btn
+              variant="text"
+              color="#C45A3B"
+              width="100"
+              to="/register"
+            >
+              S'inscrire
+            </v-btn>
+
           </div>
         </v-form>
       </div>
