@@ -50,9 +50,10 @@ app.post('/api/check_register', async(req, res) => {
         });
         console.log({email2code}); */
         res.sendStatus(200);
-    } 
+    } else {
     //res.cookie('codeWait','code60s', {maxAge:60000});
     res.sendStatus(403); 
+    }
 });
 
 // Check received code

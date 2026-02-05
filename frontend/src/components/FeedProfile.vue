@@ -2,6 +2,8 @@
 
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { userId } from "../state.mjs"
+
 
 const imageUrl = ref('')
 
@@ -65,7 +67,12 @@ function resetForm() {
 async function publish() {
   const texte = message.value.trim()
   const url = imageUrl.value.trim()
-  const userId = 1 // warning : need to be changed with the real userId in database (this one already exists in Prisma Studio) - Laure
+  const authorId = userId.value
+
+  if (!authorId) {
+    console.error('No connected user')
+    return
+  }
   if (texte === '' && url === '' && previews.value.length === 0) {
     return
   }
@@ -73,7 +80,7 @@ async function publish() {
       const res = await fetch('/api/posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: texte, srcImg: url, userId })
+        body: JSON.stringify({ text: texte, srcImg: url, userId: authorId })
       })
       if (!res.ok) {
         console.error(await res.text())
