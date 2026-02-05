@@ -10,9 +10,10 @@
   onMounted( async () => {
     const res = await fetch(`/api/${userId}/load_events`);
     const data = await res.json();
-    console.log("fetch donne : ", data);
+    // console.log("fetch donne : ", data);
 
-    events.value = data;
+    // sort list by date incoming first to the latest date, ex : 2025-12-25 -> 2026-01-23
+    events.value = data.sort((a,b) => new Date(a.date) - new Date(b.date));
   })
   
   
@@ -69,11 +70,15 @@
             <div>
                 <div>
                   <v-icon icon="mdi-calendar" start size="small"></v-icon>
-                  <span style="font-size: 14px;">{{ event.date }}</span>
+                  <span style="font-size: 14px;">{{ event.date.split('T')[0] }}</span>
                 </div>
 
                 <div style="text-transform: uppercase; font-size: 12px;">
                   {{ event.text }}
+                </div>
+
+                <div v-if="event.adress !== ''" style="text-transform: uppercase; font-size: 12px;">
+                  <v-icon icon="mdi-map-marker" start size="small"></v-icon>
                   {{ event.adress }}
                 </div>
               </div>
